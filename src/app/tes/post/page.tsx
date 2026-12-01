@@ -20,16 +20,12 @@ function parseAnswers(raw: string | null): Record<string, QuestionAnswer> {
   }
 }
 
-async function PostTestContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ ulang?: string }>;
-}) {
+// The post-test is taken once, after the pre-test (also enforced in submitTestAction).
+async function PostTestContent() {
   const user = await requireUser();
-  const { ulang } = await searchParams;
   const questions = await loadTestQuestions();
 
-  const [preScore, latestPost] = await Promise.all([
+  const [preScore, post] = await Promise.all([
     db.testScore.findFirst({
       where: { userId: user.id, kind: "pre" },
       orderBy: { createdAt: "asc" },
@@ -37,24 +33,42 @@ async function PostTestContent({
     }),
     db.testScore.findFirst({
       where: { userId: user.id, kind: "post" },
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: "asc" },
       select: { score: true, total: true, answers: true },
     }),
   ]);
 
-  if (!latestPost || ulang === "1") {
+  if (!preScore) {
+    return (
+      <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
+        <h1 className="text-2xl font-semibold text-zinc-900">Post-test</h1>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+          Kerjakan pre-test terlebih dahulu. Skor pre-test dan post-test dibandingkan untuk melihat
+          perkembangan pemahamanmu.
+        </p>
+        <Link
+          href="/tes/pre"
+          className="mt-5 inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"
+        >
+          Kerjakan Pre-test
+        </Link>
+      </section>
+    );
+  }
+
+  if (!post) {
     return <TestRunner kind="post" questions={toPublicQuestions(questions)} />;
   }
 
-  const userAnswers = parseAnswers(latestPost.answers);
-  const diff = preScore ? latestPost.score - preScore.score : null;
+  const userAnswers = parseAnswers(post.answers);
+  const diff = preScore ? post.score - preScore.score : null;
 
   return (
     <div className="space-y-6">
       <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
         <h1 className="text-2xl font-semibold text-zinc-900">Hasil Post-test</h1>
         <p className="mt-2 text-lg font-medium text-zinc-900">
-          Skor kamu: {latestPost.score} / {latestPost.total}
+          Skor kamu: {post.score} / {post.total}
         </p>
 
         {preScore && diff !== null && (
@@ -68,7 +82,7 @@ async function PostTestContent({
             <div>
               <p className="text-zinc-500">Post-test</p>
               <p className="font-semibold text-zinc-900">
-                {latestPost.score} / {latestPost.total}
+                {post.score} / {post.total}
               </p>
             </div>
             <div>
@@ -86,12 +100,6 @@ async function PostTestContent({
             className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
           >
             Kembali ke Edukasi
-          </Link>
-          <Link
-            href="/tes/post?ulang=1"
-            className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"
-          >
-            Kerjakan Ulang Post-test
           </Link>
         </div>
       </section>
@@ -149,15 +157,11 @@ async function PostTestContent({
   );
 }
 
-export default function PostTestPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ ulang?: string }>;
-}) {
+export default function PostTestPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <Suspense fallback={<p className="text-sm text-zinc-500">Memuat soal post-test...</p>}>
-        <PostTestContent searchParams={searchParams} />
+        <PostTestContent />
       </Suspense>
     </main>
   );

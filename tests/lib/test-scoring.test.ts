@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  checkSubmissionAllowed,
   gradeTest,
   summarizeTestScores,
   toPublicQuestions,
@@ -81,6 +82,19 @@ describe("summarizeTestScores", () => {
     expect(summary.improvement).toBe(2.5);
   });
 
+  it("uses only the first pre-test and first post-test of each user", () => {
+    // Scores arrive oldest first (the admin page orders by createdAt asc).
+    const scores = [
+      { userId: "u1", kind: "pre", score: 4, total: 10 },
+      { userId: "u1", kind: "post", score: 6, total: 10 },
+      { userId: "u1", kind: "post", score: 10, total: 10 },
+    ];
+    const summary = summarizeTestScores([{ id: "u1", email: "a@kampus.ac.id" }], scores);
+    expect(summary.participants[0]).toMatchObject({ preScore: 4, postScore: 6 });
+    expect(summary.postAverage).toBe(6);
+    expect(summary.improvement).toBe(2);
+  });
+
   it("handles empty scores gracefully", () => {
     const summary = summarizeTestScores([], []);
     expect(summary).toEqual({
@@ -90,5 +104,27 @@ describe("summarizeTestScores", () => {
       improvement: null,
       participants: [],
     });
+  });
+});
+
+describe("checkSubmissionAllowed", () => {
+  it("allows the first pre-test", () => {
+    expect(checkSubmissionAllowed("pre", { hasPre: false, hasPost: false })).toBeNull();
+  });
+
+  it("blocks a second pre-test", () => {
+    expect(checkSubmissionAllowed("pre", { hasPre: true, hasPost: false })).toBe("pre_done");
+  });
+
+  it("requires the pre-test before the post-test", () => {
+    expect(checkSubmissionAllowed("post", { hasPre: false, hasPost: false })).toBe("pre_required");
+  });
+
+  it("allows the first post-test after the pre-test", () => {
+    expect(checkSubmissionAllowed("post", { hasPre: true, hasPost: false })).toBeNull();
+  });
+
+  it("blocks a second post-test", () => {
+    expect(checkSubmissionAllowed("post", { hasPre: true, hasPost: true })).toBe("post_done");
   });
 });

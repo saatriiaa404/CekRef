@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { loadTestQuestions } from "@/lib/content";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
-import { gradeTest, type TestKind } from "@/lib/test-scoring";
+import { checkSubmissionAllowed, gradeTest, type TestKind } from "@/lib/test-scoring";
 
 export interface TestFormState {
   error?: string;
@@ -23,15 +23,18 @@ export async function submitTestAction(
     redirect("/masuk");
   }
 
-  if (kind === "pre") {
-    const existingPre = await db.testScore.findFirst({
-      where: { userId: user.id, kind: "pre" },
-      select: { id: true },
-    });
-    if (existingPre) {
-      revalidatePath("/tes/pre");
-      return { submitted: true };
-    }
+  // Each test is taken once, and the post-test only after the pre-test (enforced on the server).
+  const [pre, post] = await Promise.all([
+    db.testScore.findFirst({ where: { userId: user.id, kind: "pre" }, select: { id: true } }),
+    db.testScore.findFirst({ where: { userId: user.id, kind: "post" }, select: { id: true } }),
+  ]);
+  const block = checkSubmissionAllowed(kind, { hasPre: pre !== null, hasPost: post !== null });
+  if (block === "pre_required") {
+    return { error: "Kerjakan pre-test terlebih dahulu sebelum post-test." };
+  }
+  if (block !== null) {
+    revalidatePath(`/tes/${kind}`);
+    return { submitted: true };
   }
 
   const questions = await loadTestQuestions();

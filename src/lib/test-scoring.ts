@@ -99,10 +99,12 @@ export function summarizeTestScores(
       postScore: null,
       postTotal: null,
     };
-    if (s.kind === "pre") {
+    // Keep only each user's first attempt (scores arrive oldest first), so retakes cannot
+    // inflate the pre/post comparison used as evidence in the report.
+    if (s.kind === "pre" && current.preScore === null) {
       current.preScore = s.score;
       current.preTotal = s.total;
-    } else if (s.kind === "post") {
+    } else if (s.kind === "post" && current.postScore === null) {
       current.postScore = s.score;
       current.postTotal = s.total;
     }
@@ -136,4 +138,19 @@ export function summarizeTestScores(
     improvement,
     participants,
   };
+}
+
+export type SubmissionBlock = "pre_done" | "post_done" | "pre_required";
+
+/**
+ * Each test can be taken once, and the post-test only after the pre-test.
+ * Returns why a submission is not allowed, or null when it is.
+ */
+export function checkSubmissionAllowed(
+  kind: TestKind,
+  status: { hasPre: boolean; hasPost: boolean },
+): SubmissionBlock | null {
+  if (kind === "pre") return status.hasPre ? "pre_done" : null;
+  if (!status.hasPre) return "pre_required";
+  return status.hasPost ? "post_done" : null;
 }
