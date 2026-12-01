@@ -1,7 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { loadEducationContent } from "@/lib/content";
 
-export default async function EdukasiPage() {
+// Reading content/edukasi.json is async, so with cacheComponents it must sit inside <Suspense>.
+export default function EdukasiPage() {
+  return (
+    <Suspense
+      fallback={<p className="mx-auto max-w-4xl px-4 py-10 text-sm text-zinc-500">Memuat materi edukasi...</p>}
+    >
+      <EdukasiContent />
+    </Suspense>
+  );
+}
+
+async function EdukasiContent() {
   const content = await loadEducationContent();
 
   return (
