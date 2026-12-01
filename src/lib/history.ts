@@ -110,3 +110,28 @@ export async function getUserHistoryById(
     createdAt: row.createdAt,
   };
 }
+
+/**
+ * Replaces one result in a stored check (after "Cek ulang").
+ * Returns false when the history does not exist, belongs to someone else, or the index is out of range.
+ */
+export async function replaceHistoryResult(
+  prisma: PrismaClient,
+  userId: string,
+  historyId: string,
+  index: number,
+  result: StoredCheckResult,
+): Promise<boolean> {
+  const row = await prisma.checkHistory.findFirst({
+    where: { id: historyId, userId },
+    select: { id: true, results: true },
+  });
+  if (!row) return false;
+
+  const results = parseHistoryResults(row.results);
+  if (!Number.isInteger(index) || index < 0 || index >= results.length) return false;
+
+  results[index] = result;
+  await prisma.checkHistory.update({ where: { id: row.id }, data: { results: JSON.stringify(results) } });
+  return true;
+}

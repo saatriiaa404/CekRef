@@ -9,6 +9,7 @@ import {
   getUserHistoryById,
   listUserHistories,
   parseHistoryResults,
+  replaceHistoryResult,
   saveCheckHistory,
   type StoredCheckResult,
 } from "@/lib/history";
@@ -119,6 +120,25 @@ describe("check history persistence", () => {
 
     const detailB = await getUserHistoryById(db, b.user.id, id);
     expect(detailB).toBeNull();
+  });
+
+  it("replaces one result after a re-check, only for the owner", async () => {
+    const owner = await registerUser(db, "owner@kampus.ac.id", "password88");
+    const other = await registerUser(db, "other@kampus.ac.id", "password88");
+    if (!owner.ok || !other.ok) throw new Error("Setup users failed");
+    const id = await saveCheckHistory(db, owner.user.id, SAMPLE_RESULTS);
+    const corrected: StoredCheckResult = { ...SAMPLE_RESULTS[1], label: "partial", score: 0.7 };
+
+    expect(await replaceHistoryResult(db, other.user.id, id, 1, corrected)).toBe(false);
+    expect(await replaceHistoryResult(db, owner.user.id, id, 5, corrected)).toBe(false);
+    expect(await replaceHistoryResult(db, owner.user.id, "missing-id", 1, corrected)).toBe(false);
+    expect((await getUserHistoryById(db, owner.user.id, id))?.results[1].label).toBe("not_found");
+
+    expect(await replaceHistoryResult(db, owner.user.id, id, 1, corrected)).toBe(true);
+    const detail = await getUserHistoryById(db, owner.user.id, id);
+    expect(detail?.results[1]).toMatchObject({ label: "partial", score: 0.7 });
+    expect(detail?.results[0].label).toBe("match");
+    expect(detail?.counts).toEqual({ match: 1, partial: 1, notFound: 0 });
   });
 
   it("handles malformed JSON safely", () => {
