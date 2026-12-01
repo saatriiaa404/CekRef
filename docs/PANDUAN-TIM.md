@@ -81,7 +81,7 @@ docs/             DECISIONS.md, panduan ini, arsitektur
 
 ## 2. Status saat ini
 
-Per 1 Desember 2026: Fase 0, 1, 2, dan 4 selesai, **305 test lulus**, lint, typecheck, dan build bersih.
+Per 1 Desember 2026: Fase 0–4 selesai, **322 test lulus**, lint, typecheck, dan build bersih.
 
 ### Sudah selesai
 
@@ -253,7 +253,7 @@ Buka `.env`, lalu isi `CROSSREF_MAILTO` dengan email aktifmu sendiri.
 npm test
 ```
 
-Semua test harus lulus (saat panduan ini terakhir diperbarui: 305 test).
+Semua test harus lulus (saat panduan ini terakhir diperbarui: 322 test).
 
 ```bash
 npm run dev

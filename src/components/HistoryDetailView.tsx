@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { Fragment, useState } from "react";
+import { CorrectionPanel } from "./CorrectionPanel";
+import type { CorrectionForm } from "@/lib/correction";
 import {
   countLabels,
   FIELD_LABEL_TEXT,
@@ -44,7 +46,10 @@ function referenceMeta(item: StoredCheckResult): string {
   return [authorPart, yearPart].filter(Boolean).join(" · ");
 }
 
-function DetailPanel({ item }: { item: StoredCheckResult }) {
+/** Re-check handler: resolves to an Indonesian error message, or null on success. */
+type RecheckHandler = (index: number, form: CorrectionForm) => Promise<string | null>;
+
+function DetailPanel({ item, index, onRecheck }: { item: StoredCheckResult; index: number; onRecheck?: RecheckHandler }) {
   const percent = Math.round(item.score * 100);
 
   return (
@@ -120,12 +125,30 @@ function DetailPanel({ item }: { item: StoredCheckResult }) {
           </a>
         </p>
       )}
+
+      {onRecheck && (
+        // Keyed by the parse so the form resets to the corrected values after a re-check.
+        <CorrectionPanel
+          key={JSON.stringify(item.parsed)}
+          parsed={item.parsed}
+          onRecheck={(form) => onRecheck(index, form)}
+        />
+      )}
     </div>
   );
 }
 
-/** Read-only result table with expandable field comparison panels for /riwayat/[id]. */
-export function HistoryDetailView({ results }: { results: StoredCheckResult[] }) {
+/**
+ * Result table with expandable field comparison panels.
+ * Read-only on /riwayat/[id]; on the Cek page, onRecheck adds the correction form.
+ */
+export function HistoryDetailView({
+  results,
+  onRecheck,
+}: {
+  results: StoredCheckResult[];
+  onRecheck?: RecheckHandler;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const counts = countLabels(results);
 
@@ -192,7 +215,7 @@ export function HistoryDetailView({ results }: { results: StoredCheckResult[] })
                   {isOpen && (
                     <tr>
                       <td colSpan={6} className="bg-zinc-50/60 px-4 py-4">
-                        <DetailPanel item={item} />
+                        <DetailPanel item={item} index={idx} onRecheck={onRecheck} />
                       </td>
                     </tr>
                   )}
@@ -241,7 +264,7 @@ export function HistoryDetailView({ results }: { results: StoredCheckResult[] })
                 {isOpen ? "Tutup detail" : "Detail"}
               </button>
 
-              {isOpen && <DetailPanel item={item} />}
+              {isOpen && <DetailPanel item={item} index={idx} onRecheck={onRecheck} />}
             </article>
           );
         })}
