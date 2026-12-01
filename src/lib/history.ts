@@ -1,42 +1,12 @@
-import type { ParsedReference } from "@/engine/types";
+import type { CheckResult, ComparedField } from "@/engine/types";
 import type { PrismaClient } from "@/generated/prisma/client";
 
-// Mirrors Phase 2's CheckResult contract from src/engine/types.ts (PR #3).
-export type MatchLabel = "match" | "partial" | "not_found";
-export type LookupKind = "doi" | "search" | "none";
-export type ComparedField = "title" | "authors" | "year" | "venue";
+// Shapes come from the engine (Phase 2); re-exported so pages can keep importing from here.
+export { LABEL_TEXT } from "@/engine/classifier";
+export type { Candidate, ComparedField, FieldComparison, LookupKind, MatchLabel } from "@/engine/types";
 
-export interface Candidate {
-  doi: string | null;
-  title: string | null;
-  authors: Array<{ family: string; given: string | null }>;
-  year: number | null;
-  venue: string | null;
-}
-
-export interface FieldComparison {
-  field: ComparedField;
-  input: string | null;
-  database: string | null;
-  similarity: number | null;
-}
-
-export interface StoredCheckResult {
-  parsed: ParsedReference;
-  label: MatchLabel;
-  score: number;
-  reasons: string[];
-  best: Candidate | null;
-  fields: FieldComparison[];
-  lookup: LookupKind;
-  fromCache: boolean;
-}
-
-export const LABEL_TEXT: Record<MatchLabel, string> = {
-  match: "Cocok",
-  partial: "Cocok Sebagian",
-  not_found: "Tidak Ditemukan di Database",
-};
+/** A CheckResult as stored in CheckHistory.results (JSON). */
+export type StoredCheckResult = CheckResult;
 
 export const FIELD_LABEL_TEXT: Record<ComparedField, string> = {
   title: "Judul",
