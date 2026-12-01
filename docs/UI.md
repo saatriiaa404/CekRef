@@ -27,7 +27,7 @@ Untuk Anggota B (Fase 3 dan Fase 4). Dokumen ini menjelaskan **halaman apa saja 
 
 | Alamat | Halaman | Perlu login? | Fase |
 |---|---|---|---|
-| `/` | **Cek** (halaman utama) | Ya **(sepakati)** | 3 |
+| `/` | **Cek** (halaman utama) | Ya, dan pre-test harus sudah dikerjakan | 3 |
 | `/daftar`, `/masuk` | Daftar dan Masuk | Tidak | 4 |
 | `/edukasi` | Edukasi | Tidak | 4 |
 | `/tes/pre`, `/tes/post` | Pre-test dan Post-test | Ya | 4 |
@@ -40,7 +40,7 @@ Untuk Anggota B (Fase 3 dan Fase 4). Dokumen ini menjelaskan **halaman apa saja 
 Daftar → Pre-test → Cek → Edukasi → Post-test
 ```
 
-Halaman Cek mewajibkan login supaya pre-test selalu dikerjakan lebih dulu, dan riwayat otomatis tersimpan **(sepakati)**.
+Halaman Cek mewajibkan login dan pre-test yang sudah selesai, supaya pre-test selalu dikerjakan lebih dulu dan riwayat otomatis tersimpan. **Diputuskan** (DECISIONS 2026-12-01).
 
 ---
 
@@ -294,4 +294,5 @@ Nama field yang ditampilkan:
 | Detail berupa panel di bawah baris | Diputuskan (DECISIONS 2026-11-27) |
 | Tes: semua soal dalam satu halaman | Diputuskan (sudah dibuat di Fase 4) |
 | Pembahasan hanya setelah post-test; tiap tes sekali | Diputuskan (DECISIONS 2026-11-27 dan 2026-12-01) |
-| Halaman Cek wajib login? | **Belum**: putuskan saat mulai Fase 3, lalu catat di DECISIONS.md |
+| Halaman Cek wajib login dan pre-test lebih dulu | Diputuskan (DECISIONS 2026-12-01) |
+| Cek ulang memperbarui riwayat | Diputuskan (DECISIONS 2026-12-01) |

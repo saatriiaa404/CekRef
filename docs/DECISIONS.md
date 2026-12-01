@@ -155,3 +155,23 @@ Dikerjakan Anggota A karena Anggota B sedang berhalangan.
   - **Lockfile.** `package-lock.json` dibuat ulang saat menggabungkan `main`, sehingga `npm ci` kembali berjalan.
 - **Alasan:** Setelah melihat pembahasan di post-test, pengguna bisa mengulang sampai nilai sempurna, sehingga angka "peningkatan" pre vs post yang dipakai sebagai bukti di laporan tidak lagi valid. Build produksi wajib lulus karena demo memakai build. `npm ci` yang gagal membuat anggota baru atau komputer demo tidak bisa memasang proyek dari nol.
 - **Masih terbuka:** isi `content/soal.json` perlu dikonfirmasi tim. CLAUDE.md mewajibkan soal ditulis tim, dan soal "bermasalah" idealnya diambil dari keluaran ChatGPT sungguhan yang sudah dicek manual. Kunci jawaban saat ini sudah dicek benar: 5 soal "asli" berasal dari fixture terverifikasi, dan 4 DOI soal "bermasalah" memang tidak terdaftar di Crossref.
+
+## 2026-12-01 — Fase 3: halaman Cek, Detail, dan koreksi
+
+Dikerjakan Anggota A karena Anggota B sedang berhalangan.
+
+- **Keputusan:**
+  - **Akses.** Halaman Cek (`/`) wajib login, dan baru bisa dipakai setelah pre-test selesai. Aturan dicek di halaman **dan** di `POST /api/check`.
+  - **Pemanggilan engine.** Halaman Cek memanggil satu Route Handler `POST /api/check` yang menjalankan `checkReferences` dan mengirim progres bertahap (newline-delimited JSON, `src/lib/check-stream.ts`). Server action tidak dipakai untuk pengecekan utama karena menurut dokumentasi Next.js 16 server action dari browser dijalankan satu per satu; Route Handler memungkinkan pengecekan paralel (tetap maksimal 3 permintaan ke Crossref lewat satu klien Crossref per server).
+  - **Riwayat.** Setiap pengecekan otomatis tersimpan ke `CheckHistory`. "Cek ulang" setelah koreksi mengganti hasil entri itu di riwayat, sehingga riwayat menyimpan hasil terakhir yang sudah dikoreksi.
+  - **Koreksi.** Form koreksi di panel Detail (`CorrectionPanel`) hanya muncul di halaman Cek; halaman Riwayat tetap baca saja. Server membaca hasil parsing asli dari riwayat milik pengguna sendiri, bukan dari browser, lalu menerapkan koreksi (`applyCorrection`, panjang isian dibatasi).
+  - **Session.** `getCurrentUser` menunggu `connection()` sebelum membandingkan waktu kedaluwarsa session. Tanpa ini, `cacheComponents` menolak `new Date()` saat pengguna sudah login, sehingga Navbar error di semua halaman. Bug ini tidak terlihat di `npm run build` karena build berjalan tanpa login.
+- **Alasan:** Login dan pre-test lebih dulu menjaga validitas perbandingan pre/post-test. Membaca data asli dari server mencegah isi riwayat dimanipulasi dari browser.
+- **Diuji di browser (DEMO_MODE):** daftar → diarahkan ke pre-test → halaman Cek menolak sebelum pre-test → pre-test → tempel 15 referensi fixture → progres → hasil 11 Cocok / 3 Cocok Sebagian / 1 Tidak Ditemukan (sama dengan CLI) → Detail → Koreksi → Cek ulang → riwayat ikut berubah.
+- **Catatan untuk demo (Fase 6):** query pencarian disusun dari field hasil koreksi, jadi koreksi menghasilkan query baru. Dalam `DEMO_MODE`, query yang belum pernah direkam akan berlabel "Tidak Ditemukan" dengan alasan "Mode demo: data referensi ini belum ada di cache". Skenario demo yang memakai koreksi perlu direkam ke cache lebih dulu.
+
+## 2026-12-01 — Soal tes dikonfirmasi ditulis Anggota B
+
+- **Keputusan:** Isi `content/soal.json` dikonfirmasi ditulis oleh Anggota B. Pembahasan soal q4 (Vaswani) ditambah catatan bahwa CekRef memberi label Cocok Sebagian karena Crossref mencatat versi dengan tahun 2025 (perilaku yang terekam di integration test).
+- **Alasan:** Supaya peserta tidak bingung ketika label CekRef berbeda dengan kunci jawaban, sekaligus menegaskan bahwa label perlu dibaca bersama alasannya.
+- **Masih terbuka:** lima soal "asli" sama dengan referensi fixture yang dipakai untuk uji dan mungkin untuk demo. Sebaiknya diganti dengan referensi asli lain yang tidak dipakai di demo maupun di `data/testset.json`, agar skor post-test tidak naik karena peserta sudah melihat referensinya.

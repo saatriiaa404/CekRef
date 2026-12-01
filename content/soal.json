@@ -22,7 +22,7 @@
       "id": "q4",
       "reference": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, \"Attention is all you need,\" arXiv preprint arXiv:1706.03762, 2017. [Online]. Available: https://arxiv.org/abs/1706.03762",
       "answer": "real",
-      "explanation": "Referensi asli. Walaupun tidak memakai DOI Crossref karena berupa pracetak arXiv, artikel, kedelapan penulis, tahun 2017, dan tautan arXiv:1706.03762 memang benar ada."
+      "explanation": "Referensi asli. Walaupun tidak memakai DOI Crossref karena berupa pracetak arXiv, artikel, kedelapan penulis, tahun 2017, dan tautan arXiv:1706.03762 memang benar ada. Catatan: CekRef memberi label Cocok Sebagian untuk referensi ini karena Crossref mencatat versi lain dengan tahun 2025. Label CekRef perlu dibaca bersama alasannya, lalu dipastikan dengan verifikasi manual."
     },
     {
       "id": "q5",
