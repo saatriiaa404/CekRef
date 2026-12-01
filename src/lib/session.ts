@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import {
   getUserBySessionToken,
   type SafeUser,
@@ -41,7 +42,10 @@ export async function clearSessionCookie(): Promise<void> {
 export async function getCurrentUser(): Promise<SafeUser | null> {
   const token = await getSessionToken();
   if (!token) return null;
-  return getUserBySessionToken(db, token);
+  // Session expiry compares against the current time; with cacheComponents, `new Date()` may only
+  // run at request time, so wait for the request first (see next/dist/docs .../connection.md).
+  await connection();
+  return getUserBySessionToken(db, token, new Date());
 }
 
 /** Requires a signed-in user; redirects to /masuk otherwise. */
