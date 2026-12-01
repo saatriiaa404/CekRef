@@ -142,3 +142,16 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 
 - **Keputusan:** Soal di `content/soal.json` wajib di-review dan disetujui oleh anggota tim sebelum di-commit ke `main`.
 - **Alasan:** CLAUDE.md melarang AI mengarang konten tes secara mandiri. Referensi fixture di `tests/fixtures/` dipakai sebagai bahan acuan, namun keputusan final ada di tangan tim.
+
+## 2026-12-01 — Integrasi Fase 2 + Fase 4 dan perbaikan hasil review PR #5
+
+Dikerjakan Anggota A karena Anggota B sedang berhalangan.
+
+- **Keputusan:**
+  - **Tes hanya sekali.** Pre-test dan post-test masing-masing hanya bisa dikerjakan sekali, dan post-test baru terbuka setelah pre-test. Aturan dicek di server (`checkSubmissionAllowed` di `submitTestAction`), bukan hanya disembunyikan di tampilan. Halaman admin memakai skor pre-test **pertama** dan post-test **pertama**. Ini **menggantikan** keputusan "Penyimpanan skor" (2026-11-27) yang membolehkan tes diulang dan memakai skor post-test terbaru.
+  - **Build.** Halaman `/edukasi` membungkus pembacaan `content/edukasi.json` dalam `<Suspense>`, karena dengan `cacheComponents` pembacaan data async di luar Suspense menggagalkan `npm run build`.
+  - **Akun admin.** `npm run seed:admin` membaca `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari `.env` (sesuai `.env.example`); argumen baris perintah tetap bisa dipakai sebagai alternatif.
+  - **Tipe riwayat.** `src/lib/history.ts` memakai tipe `CheckResult` langsung dari engine, tidak lagi salinannya.
+  - **Lockfile.** `package-lock.json` dibuat ulang saat menggabungkan `main`, sehingga `npm ci` kembali berjalan.
+- **Alasan:** Setelah melihat pembahasan di post-test, pengguna bisa mengulang sampai nilai sempurna, sehingga angka "peningkatan" pre vs post yang dipakai sebagai bukti di laporan tidak lagi valid. Build produksi wajib lulus karena demo memakai build. `npm ci` yang gagal membuat anggota baru atau komputer demo tidak bisa memasang proyek dari nol.
+- **Masih terbuka:** isi `content/soal.json` perlu dikonfirmasi tim. CLAUDE.md mewajibkan soal ditulis tim, dan soal "bermasalah" idealnya diambil dari keluaran ChatGPT sungguhan yang sudah dicek manual. Kunci jawaban saat ini sudah dicek benar: 5 soal "asli" berasal dari fixture terverifikasi, dan 4 DOI soal "bermasalah" memang tidak terdaftar di Crossref.

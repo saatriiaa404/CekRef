@@ -118,7 +118,7 @@ Hasil: 🟢 8 Cocok   🟡 3 Cocok Sebagian   ⚪ 1 Tidak Ditemukan
 
 ## 5. Detail entri (Fase 3)
 
-**Saran bentuk:** panel yang terbuka di bawah baris tabel saat **Detail** diklik, bukan halaman terpisah. Hasil cek ada di layar saat itu, jadi tidak perlu disimpan dulu **(sepakati)**.
+**Saran bentuk:** panel yang terbuka di bawah baris tabel saat **Detail** diklik, bukan halaman terpisah. Hasil cek ada di layar saat itu, jadi tidak perlu disimpan dulu. **Diputuskan** (DECISIONS 2026-11-27): panel inline, sudah dipakai di halaman Riwayat.
 
 ```
 🟡 Cocok Sebagian · Skor 83% · dicocokkan lewat pencarian · dari cache
@@ -194,19 +194,23 @@ Ulangi:     [               ]                          [ Masuk ]
 ## 8. Pre-test dan Post-test (Fase 4)
 
 ```
-Pre-test (1 dari 10)                                    ●○○○○○○○○○
-Referensi berikut asli atau bermasalah?
+Pre-test · 10 soal
 
-  Radianti, J., Majchrzak, T. A., ... (2020). A systematic review...
+1. Radianti, J., Majchrzak, T. A., ... (2020). A systematic review...
+   ( ) Asli      ( ) Bermasalah
 
-  ( ) Asli      ( ) Bermasalah
-                                       [ Sebelumnya ] [ Berikutnya ]
+2. J. Schmidhuber, "Deep learning in neural networks: An overview," ...
+   ( ) Asli      ( ) Bermasalah
+
+   ... (sampai soal 10)
+                                                    [ Kumpulkan ]
 ```
 
-- Pilihan lain: semua 10 soal dalam satu halaman bergulir, lalu tombol **Kumpulkan** **(sepakati)**.
+- **Diputuskan:** semua 10 soal dalam satu halaman bergulir, lalu tombol **Kumpulkan** (komponen `TestRunner`). Semua soal wajib dijawab.
 - Setelah dikumpulkan, tampilkan *"Skor kamu: 6 / 10"*.
-  - **Pre-test:** tampilkan skornya saja, **tanpa** kunci jawaban, supaya post-test tetap adil **(sepakati)**.
-  - **Post-test:** tampilkan skor, perbandingan dengan pre-test, dan pembahasan setiap soal **(sepakati)**.
+  - **Pre-test:** tampilkan skornya saja, **tanpa** kunci jawaban, supaya post-test tetap adil. **Diputuskan.**
+  - **Post-test:** tampilkan skor, perbandingan dengan pre-test, dan pembahasan setiap soal. **Diputuskan.**
+- Setiap tes hanya bisa dikerjakan **sekali**, dan post-test baru terbuka setelah pre-test. Aturan ini dicek di server (DECISIONS 2026-12-01).
 
 ---
 
@@ -283,11 +287,11 @@ Nama field yang ditampilkan:
 
 ---
 
-## 13. Yang perlu disepakati
+## 13. Status keputusan
 
-1. Apakah halaman Cek wajib login?
-2. Apakah Detail berupa panel di bawah baris atau halaman terpisah?
-3. Apakah tes ditampilkan satu soal per layar atau semua soal dalam satu halaman?
-4. Apakah pembahasan soal hanya ditampilkan setelah post-test?
-
-Hasil kesepakatan dicatat di `docs/DECISIONS.md`, lalu tanda **(sepakati)** di dokumen ini diperbarui.
+| Hal | Status |
+|---|---|
+| Detail berupa panel di bawah baris | Diputuskan (DECISIONS 2026-11-27) |
+| Tes: semua soal dalam satu halaman | Diputuskan (sudah dibuat di Fase 4) |
+| Pembahasan hanya setelah post-test; tiap tes sekali | Diputuskan (DECISIONS 2026-11-27 dan 2026-12-01) |
+| Halaman Cek wajib login? | **Belum**: putuskan saat mulai Fase 3, lalu catat di DECISIONS.md |

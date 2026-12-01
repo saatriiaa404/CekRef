@@ -4,7 +4,7 @@ Sistem verifikasi keaslian daftar pustaka berbasis pencocokan metadata untuk lit
 
 Mahasiswa menempelkan daftar pustaka (APA 7 / IEEE), lalu CekRef memecah tiap entri, mencocokkannya ke Crossref, dan memberi status **Cocok**, **Cocok Sebagian**, atau **Tidak Ditemukan di Database**.
 
-> Status proyek: **Fase 2 selesai** (engine lengkap + Crossref + cache + `DEMO_MODE`, bisa dicoba lewat `npm run check`). Antarmuka web belum tersedia.
+> Status proyek: **Fase 2 dan Fase 4 selesai**: engine lengkap + Crossref + cache + `DEMO_MODE` (bisa dicoba lewat `npm run check`), serta login, edukasi, pre/post-test, riwayat, dan halaman admin. Halaman Cek di web (Fase 3) belum tersedia.
 >
 > Anggota tim baru: mulai dari [docs/PANDUAN-TIM.md](docs/PANDUAN-TIM.md).
 
@@ -34,7 +34,13 @@ Mahasiswa menempelkan daftar pustaka (APA 7 / IEEE), lalu CekRef memecah tiap en
    npm run db:migrate
    ```
 
-4. Jalankan server pengembangan, lalu buka <http://localhost:3000>:
+4. (Opsional) Buat akun admin untuk halaman ringkasan skor: isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env`, lalu:
+
+   ```bash
+   npm run seed:admin
+   ```
+
+5. Jalankan server pengembangan, lalu buka <http://localhost:3000>:
 
    ```bash
    npm run dev
@@ -64,6 +70,7 @@ Hasilnya label (Cocok / Cocok Sebagian / Tidak Ditemukan di Database), skor, dan
 | `npm run db:migrate` | Terapkan perubahan skema ke database SQLite lokal |
 | `npm run check -- <file.txt>` | Periksa daftar pustaka dari terminal |
 | `npm run crossref:record` | Rekam ulang respons Crossref untuk fixture test (perlu internet) |
+| `npm run seed:admin` | Buat/perbarui akun admin dari `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` |
 
 ## Variabel lingkungan
 
@@ -72,6 +79,7 @@ Hasilnya label (Cocok / Cocok Sebagian / Tidak Ditemukan di Database), skor, dan
 | `DATABASE_URL` | Lokasi file SQLite, default `file:./dev.db` |
 | `CROSSREF_MAILTO` | Email untuk polite pool Crossref |
 | `DEMO_MODE` | `true` = hanya baca cache, tanpa internet |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Akun admin pertama, dipakai `npm run seed:admin` |
 
 ## Struktur folder
 
