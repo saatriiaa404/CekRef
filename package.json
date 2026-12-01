@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "seed:admin": "tsx scripts/seed-admin.ts",
     "postinstall": "prisma generate",
     "check": "tsx scripts/check.ts",
     "crossref:record": "tsx scripts/record-crossref-fixtures.ts"
@@ -19,6 +20,8 @@
   "dependencies": {
     "@prisma/adapter-libsql": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

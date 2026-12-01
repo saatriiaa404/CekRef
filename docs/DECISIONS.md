@@ -95,3 +95,63 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 - **Keputusan:** Respons Crossref untuk 15 referensi fixture direkam sekali (`npm run crossref:record`, tanpa email kontak) ke `tests/fixtures/crossref/cache.json`. Integration test menjalankan pipeline end-to-end dalam `DEMO_MODE`, jadi tidak pernah memakai internet.
 - **Alasan:** Menguji pada data Crossref sungguhan, termasuk ketidakrapiannya, tetapi tetap cepat dan stabil.
 - **Temuan awal untuk Fase 5:** ke-11 referensi ber-DOI selalu **Cocok** (skor 1.0) dengan kedua metode. Untuk entri 5 (JES, tidak terindeks) dan 12 (halaman WHO), Crossref mengembalikan artikel *lain* yang judulnya mirip: Jaro-Winkler menilainya **Cocok Sebagian** (0.82 dan 0.62), sedangkan Jaccard menolaknya (**Tidak Ditemukan**). Ini indikasi awal bahwa bonus awalan Jaro-Winkler rawan salah positif pada judul panjang. Bobot dan ambang sengaja **tidak** diubah; keputusan dibuat di Fase 5 berdasarkan testset.
+
+## 2026-11-27 — Fase 4: autentikasi, edukasi, tes, riwayat
+
+### Session token
+
+- **Keputusan:** Token sesi adalah string acak 32-byte (base64url) yang dikirim ke browser lewat cookie. Yang disimpan di database adalah SHA-256-hash dari token tersebut (kolom `tokenHash`), bukan token aslinya.
+- **Alasan:** Jika database bocor, penyerang tidak dapat langsung menggunakan nilai yang tersimpan sebagai cookie — mereka harus menemukan pra-gambar SHA-256. Pendekatan ini tidak memerlukan secret eksternal sehingga `.env` tidak perlu variabel tambahan.
+
+### Cookie sesi
+
+- **Keputusan:** `httpOnly: true`, `sameSite: "lax"`, `path: "/"`, `maxAge: 7 hari`. Flag `secure` hanya di-set di production (`NODE_ENV === "production"`).
+- **Alasan:** `httpOnly` mencegah pembacaan lewat JavaScript. `sameSite: "lax"` cukup untuk aplikasi web biasa (tanpa kebutuhan cross-site POST). `secure` dimatikan di development agar bisa dicoba di `http://localhost`.
+
+### Data yang disimpan
+
+- **Keputusan:** Tabel `User` hanya menyimpan `email` (dalam huruf kecil) dan `passwordHash` (bcrypt). Tidak ada nama, NIM, foto profil, atau data pribadi lain.
+- **Alasan:** Prinsip minimal data sesuai CLAUDE.md. Email dinormalisasi (huruf kecil, tanpa spasi) sebelum disimpan dan sebelum pengecekan login.
+
+### Role admin
+
+- **Keputusan:** Kolom `role` di tabel `User`, nilai `"user"` (default) atau `"admin"`. Akun admin dibuat/diperbarui lewat `npm run seed:admin <email> <password>` (tidak ada pendaftaran admin lewat UI).
+- **Alasan:** Halaman `/admin` hanya perlu satu level tambahan di atas user biasa. Tidak ada UI manajemen pengguna agar lingkup tetap minimal.
+
+### Pre-test vs post-test
+
+- **Keputusan:** Pre-test dan post-test menggunakan soal yang sama (`content/soal.json`). Pre-test hanya menampilkan skor total; post-test menampilkan skor + perbandingan dengan pre-test + pembahasan jawaban benar.
+- **Alasan:** Desain quasi-eksperimen: soal sama memudahkan perbandingan skor. Pembahasan di post-test memberi nilai edukasi tambahan.
+
+### Penyimpanan skor
+
+- **Keputusan:** `TestScore` menyimpan setiap pengiriman tes (pre/post bisa diulang). Untuk pre-test, skor yang ditampilkan adalah skor pertama; untuk post-test, skor yang ditampilkan adalah skor terbaru. Halaman admin menampilkan rata-rata seluruh pengguna.
+- **Alasan:** Menyimpan semua sesi memungkinkan analisis lebih lanjut tanpa mengubah skema. Aturan "pre = pertama, post = terbaru" mencerminkan logika quasi-eksperimen paling sederhana.
+
+### Jumlah soal
+
+- **Keputusan:** 10 soal per tes (sesuai FASE-3-4.md §4.3). Tiap soal menampilkan satu referensi; pengguna memilih "Asli" atau "Bermasalah".
+- **Alasan:** 10 soal cukup untuk mengukur pemahaman awal vs. akhir tanpa terlalu lama.
+
+### Halaman riwayat — panel detail inline
+
+- **Keputusan:** Detail tiap referensi dalam riwayat ditampilkan sebagai panel yang bisa dibuka/ditutup di bawah baris tabel, bukan halaman terpisah.
+- **Alasan:** Lebih cepat untuk menelusuri beberapa referensi sekaligus; menghindari navigasi bolak-balik.
+
+### Soal tes — konten ditulis tim, bukan AI
+
+- **Keputusan:** Soal di `content/soal.json` wajib di-review dan disetujui oleh anggota tim sebelum di-commit ke `main`.
+- **Alasan:** CLAUDE.md melarang AI mengarang konten tes secara mandiri. Referensi fixture di `tests/fixtures/` dipakai sebagai bahan acuan, namun keputusan final ada di tangan tim.
+
+## 2026-12-01 — Integrasi Fase 2 + Fase 4 dan perbaikan hasil review PR #5
+
+Dikerjakan Anggota A karena Anggota B sedang berhalangan.
+
+- **Keputusan:**
+  - **Tes hanya sekali.** Pre-test dan post-test masing-masing hanya bisa dikerjakan sekali, dan post-test baru terbuka setelah pre-test. Aturan dicek di server (`checkSubmissionAllowed` di `submitTestAction`), bukan hanya disembunyikan di tampilan. Halaman admin memakai skor pre-test **pertama** dan post-test **pertama**. Ini **menggantikan** keputusan "Penyimpanan skor" (2026-11-27) yang membolehkan tes diulang dan memakai skor post-test terbaru.
+  - **Build.** Halaman `/edukasi` membungkus pembacaan `content/edukasi.json` dalam `<Suspense>`, karena dengan `cacheComponents` pembacaan data async di luar Suspense menggagalkan `npm run build`.
+  - **Akun admin.** `npm run seed:admin` membaca `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari `.env` (sesuai `.env.example`); argumen baris perintah tetap bisa dipakai sebagai alternatif.
+  - **Tipe riwayat.** `src/lib/history.ts` memakai tipe `CheckResult` langsung dari engine, tidak lagi salinannya.
+  - **Lockfile.** `package-lock.json` dibuat ulang saat menggabungkan `main`, sehingga `npm ci` kembali berjalan.
+- **Alasan:** Setelah melihat pembahasan di post-test, pengguna bisa mengulang sampai nilai sempurna, sehingga angka "peningkatan" pre vs post yang dipakai sebagai bukti di laporan tidak lagi valid. Build produksi wajib lulus karena demo memakai build. `npm ci` yang gagal membuat anggota baru atau komputer demo tidak bisa memasang proyek dari nol.
+- **Masih terbuka:** isi `content/soal.json` perlu dikonfirmasi tim. CLAUDE.md mewajibkan soal ditulis tim, dan soal "bermasalah" idealnya diambil dari keluaran ChatGPT sungguhan yang sudah dicek manual. Kunci jawaban saat ini sudah dicek benar: 5 soal "asli" berasal dari fixture terverifikasi, dan 4 DOI soal "bermasalah" memang tidak terdaftar di Crossref.
