@@ -13,7 +13,9 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "seed:admin": "tsx scripts/seed-admin.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "check": "tsx scripts/check.ts",
+    "crossref:record": "tsx scripts/record-crossref-fixtures.ts"
   },
   "dependencies": {
     "@prisma/adapter-libsql": "7.10.1",
