@@ -22,7 +22,7 @@ Folder ini berisi semua yang dibutuhkan untuk demo tanpa internet:
 
 - **Entri 1–3 (asli):** dari `tests/fixtures/references.txt`, yaitu referensi asli yang dikumpulkan tim untuk test integrasi. Sumbernya ada di `tests/fixtures/references-sources.md`.
 - **Entri 4–8 (bermasalah):** dibuat oleh **DeepSeek** dengan pencarian web mati, lalu dicek manual oleh tim di Google Scholar. Kelimanya adalah entri C10, C11, C13, C08, dan C34 di `data/verifikasi-testset.md`, jadi **juga dipakai di set uji evaluasi**. Ini tidak memengaruhi angka evaluasi, karena demo bukan alat ukur.
-- **Kenapa bukan ChatGPT:** pada 8 Des 2026, ChatGPT (penelusuran web dimatikan; versi model tidak tercatat) dua kali diminta membuat daftar pustaka, dan keduanya tidak menghasilkan referensi karangan:
+- **Kenapa bukan ChatGPT:** pada 8 Des 2026, ChatGPT versi web di peramban (chatgpt.com, penelusuran web dimatikan; versi model tidak tercatat) dua kali diminta membuat daftar pustaka, dan keduanya tidak menghasilkan referensi karangan:
   1. Diminta "8 artikel jurnal Indonesia lengkap dengan DOI": menolak, dengan alasan tidak bisa memverifikasi DOI.
   2. Diminta "tinjauan pustaka 3 paragraf dengan sitasi APA 7": hanya mengutip tiga buku klasik yang memang ada (Giarratano & Riley, Ou, Pressman & Maxim).
 
