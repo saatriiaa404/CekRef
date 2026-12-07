@@ -4,7 +4,7 @@ Untuk Anggota B. Dokumen ini menjelaskan **apa yang dibuat, aturan yang wajib di
 
 Sumber aturan: [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 5, 7, dan 10. Hal yang belum diputuskan ditandai **(sepakati bersama)**. Hasil kesepakatannya dicatat di [DECISIONS.md](DECISIONS.md).
 
-> Sebelum menulis kode Next.js, baca dokumentasi di `node_modules/next/dist/docs/` (lihat `AGENTS.md`). Proyek ini memakai Next.js 16, dan banyak cara lama sudah berubah.
+> Sebelum menulis kode Next.js, baca dokumentasi di `node_modules/next/dist/docs/` (lihat [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 9). Proyek ini memakai Next.js 16, dan banyak cara lama sudah berubah.
 
 ## Kenapa Fase 4 dulu, baru Fase 3?
 

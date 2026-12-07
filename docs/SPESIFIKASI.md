@@ -113,7 +113,7 @@ Setiap hasil menyertakan `reasons[]` berbahasa Indonesia, mis. "Tahun berbeda (i
 
 ## 9. Catatan Next.js
 
-Next.js di proyek ini (v16) punya perubahan besar dibanding versi lama. Ikuti aturan di [AGENTS.md](../AGENTS.md): baca panduan di `node_modules/next/dist/docs/` sebelum menulis kode Next.js, dan perhatikan pemberitahuan deprecation.
+Next.js di proyek ini (v16) punya perubahan besar dibanding versi lama. Baca panduan di `node_modules/next/dist/docs/` sebelum menulis kode Next.js, dan perhatikan pemberitahuan deprecation. Aturan ini juga ditulis otomatis oleh `next dev` ke `AGENTS.md` di laptop pengembang; file itu tidak di-commit.
 
 ## 10. Rencana per fase
 
