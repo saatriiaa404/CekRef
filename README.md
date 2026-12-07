@@ -4,7 +4,7 @@ Sistem verifikasi keaslian daftar pustaka berbasis pencocokan metadata untuk lit
 
 Mahasiswa menempelkan daftar pustaka (APA 7 / IEEE), lalu CekRef memecah tiap entri, mencocokkannya ke Crossref, dan memberi status **Cocok**, **Cocok Sebagian**, atau **Tidak Ditemukan di Database**.
 
-> Status proyek: **Fase 0–5 selesai, Fase 6 (persiapan demo) berjalan**: halaman Cek dengan progres, detail, koreksi dan cek ulang; engine + Crossref + cache + `DEMO_MODE` (juga lewat `npm run check`); login, edukasi, pre/post-test, riwayat, dan halaman admin; evaluasi pada 111 referensi yang dicek manual (`npm run eval`, laporan di `reports/`).
+> Status proyek: **Fase 0–6 selesai**: halaman Cek dengan progres, detail, koreksi dan cek ulang; engine + Crossref + cache + `DEMO_MODE` (juga lewat `npm run check`); login, edukasi, pre/post-test, riwayat, dan halaman admin; evaluasi pada 111 referensi yang dicek manual (`npm run eval`, laporan di `reports/`); skenario demo tanpa internet di `demo/`.
 >
 > Anggota tim baru: mulai dari [docs/PANDUAN-TIM.md](docs/PANDUAN-TIM.md).
 
