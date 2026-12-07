@@ -6,6 +6,7 @@ import { getCrossref } from "@/lib/crossref-server";
 import { db } from "@/lib/db";
 import { saveCheckHistory } from "@/lib/history";
 import { hasCompletedPreTest } from "@/lib/pretest";
+import { MAX_CHECK_BODY_BYTES, readBodyWithLimit } from "@/lib/request-body";
 import { getCurrentUser } from "@/lib/session";
 import { validateReferenceInput } from "@/lib/validation";
 
@@ -18,9 +19,12 @@ export async function POST(request: Request): Promise<Response> {
     return jsonError("Kerjakan pre-test terlebih dahulu sebelum memeriksa daftar pustaka.", 403);
   }
 
+  const body = await readBodyWithLimit(request, MAX_CHECK_BODY_BYTES);
+  if (!body.ok) return jsonError("Maksimal 50 referensi / 20.000 karakter per pemeriksaan.", 413);
+
   let text: unknown;
   try {
-    ({ text } = (await request.json()) as { text?: unknown });
+    ({ text } = JSON.parse(body.text) as { text?: unknown });
   } catch {
     return jsonError("Permintaan tidak valid.", 400);
   }

@@ -2,7 +2,8 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import bcrypt from "bcryptjs";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@/generated/prisma/client";
 import {
   authenticateUser,
@@ -76,6 +77,16 @@ describe("registration and login", () => {
 
     const unknownEmail = await authenticateUser(db, "tidakada@kampus.ac.id", "password88");
     expect(unknownEmail).toBeNull();
+  });
+
+  it("still runs bcrypt for an unknown email, so timing does not reveal registered emails", async () => {
+    const compare = vi.spyOn(bcrypt, "compare");
+    try {
+      expect(await authenticateUser(db, "belumdaftar@kampus.ac.id", "password88")).toBeNull();
+      expect(compare).toHaveBeenCalledTimes(1);
+    } finally {
+      compare.mockRestore();
+    }
   });
 });
 

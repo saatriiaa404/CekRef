@@ -1,6 +1,11 @@
 export type QuestionAnswer = "real" | "problematic";
 export type TestKind = "pre" | "post";
 
+/** The test kind arrives from the browser (bound server action argument), so check it on the server. */
+export function isTestKind(value: unknown): value is TestKind {
+  return value === "pre" || value === "post";
+}
+
 export interface TestQuestion {
   id: string;
   reference: string;

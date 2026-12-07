@@ -1,0 +1,1389 @@
+{
+  "doi:10.1016/j.compedu.2019.103778": {
+    "status": 200,
+    "body": {
+      "DOI": "10.1016/j.compedu.2019.103778",
+      "title": [
+        "A systematic review of immersive virtual reality applications for higher education: Design elements, lessons learned, and research agenda"
+      ],
+      "author": [
+        {
+          "given": "Jaziar",
+          "family": "Radianti"
+        },
+        {
+          "given": "Tim A.",
+          "family": "Majchrzak"
+        },
+        {
+          "given": "Jennifer",
+          "family": "Fromm"
+        },
+        {
+          "given": "Isabell",
+          "family": "Wohlgenannt"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2020,
+            4
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2020,
+            4
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            4
+          ]
+        ]
+      },
+      "container-title": [
+        "Computers &amp; Education"
+      ]
+    }
+  },
+  "doi:10.1016/j.neunet.2014.09.003": {
+    "status": 200,
+    "body": {
+      "DOI": "10.1016/j.neunet.2014.09.003",
+      "title": [
+        "Deep learning in neural networks: An overview"
+      ],
+      "author": [
+        {
+          "given": "Jürgen",
+          "family": "Schmidhuber"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2015,
+            1
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2015,
+            1
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2015,
+            1
+          ]
+        ]
+      },
+      "container-title": [
+        "Neural Networks"
+      ]
+    }
+  },
+  "doi:10.25126/jtiik.202293521": {
+    "status": 404,
+    "body": null
+  },
+  "doi:10.26418/jp.v7i2.47891": {
+    "status": 404,
+    "body": null
+  },
+  "doi:10.29207/resti.v5i4.3210": {
+    "status": 200,
+    "body": {
+      "DOI": "10.29207/resti.v5i4.3210",
+      "title": [
+        "Klasifikasi Citra Burung Lovebird Menggunakan Decision Tree dengan Empat Jenis Evaluasi"
+      ],
+      "author": [
+        {
+          "given": "Aviv Yuniar",
+          "family": "Rahman"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021,
+            8,
+            20
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2021,
+            8,
+            20
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            8,
+            20
+          ]
+        ]
+      },
+      "container-title": [
+        "Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)"
+      ]
+    }
+  },
+  "doi:10.30591/jpit.v7i1.3789": {
+    "status": 404,
+    "body": null
+  },
+  "doi:10.30865/mib.v7i2.5891": {
+    "status": 404,
+    "body": null
+  },
+  "query:28322400e6429e884410b20ea32e52749813dbc6a32ad81500e2391d455dbce1": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "DOI": "10.35870/jtik.v5i3.188",
+          "title": [
+            "Sistem Pakar Diagnosa Penyakit Tanaman Rambutan dengan Metode Forward Chaining dan Certainty Factor Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Bayu Abrianto",
+              "family": "Risnadi"
+            },
+            {
+              "given": "Fauziah",
+              "family": "Fauziah"
+            },
+            {
+              "given": "Ratih Titi",
+              "family": "Komala Sari"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        },
+        {
+          "DOI": "10.26714/jkti.v2i1.13899",
+          "title": [
+            "Sistem pakar diagnosis penyakit tanaman padi menggunakan metode forward chaining berbasis web (Studi kasus: Penyakit padi di Desa Kenduren Kecamatan Wedung Kabupaten Demak)"
+          ],
+          "author": [
+            {
+              "given": "Muhammad Zam",
+              "family": "Pipiano"
+            },
+            {
+              "given": "Safuan",
+              "family": "Safuan"
+            },
+            {
+              "given": "Akhmad",
+              "family": "Fathurohman"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                1,
+                31
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2024,
+                1,
+                31
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                1,
+                31
+              ]
+            ]
+          },
+          "container-title": [
+            "JURNAL KOMPUTER DAN TEKNOLOGI INFORMASI"
+          ]
+        },
+        {
+          "DOI": "10.33060/jik/2020/vol9.iss1.150",
+          "title": [
+            "s SISTEM PAKAR DIAGNOSA HAMA DAN PENYAKIT TANAMAN CABAI MENGGUNAKAN METODE FORWARD CHAINING DI DESA LANGSAT PERMAI"
+          ],
+          "author": [
+            {
+              "given": "Muhardi",
+              "family": "Muhardi"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2020,
+                5,
+                21
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2020,
+                5,
+                21
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2020,
+                5,
+                21
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Ilmu Komputer"
+          ]
+        },
+        {
+          "DOI": "10.33060/jik/2019/vol8.iss2.128",
+          "title": [
+            "Jurnal APLIKASI SISTEM PAKAR UNTUK DIAGNOSA PENYAKIT CAMPAK DAN PENCEGAHAN DENGAN METODE FORWARD CHAINING BERBASIS WEB"
+          ],
+          "author": [
+            {
+              "given": "Refni",
+              "family": "Wahyuni"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2019,
+                10,
+                31
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2019,
+                10,
+                31
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2019,
+                10,
+                31
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Ilmu Komputer"
+          ]
+        },
+        {
+          "DOI": "10.31294/jtk.v5i2.5487",
+          "title": [
+            "Sistem Pakar Diagnosa Hama Penyakit Tanaman Padi Dan Holtikultura Menggunakan Metode Forward Chaining Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Frengki",
+              "family": "Pernando"
+            },
+            {
+              "given": "Ahmad",
+              "family": "Fauzi"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2019,
+                8,
+                1
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2019,
+                8,
+                1
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2019,
+                8,
+                1
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Teknik Komputer"
+          ]
+        }
+      ]
+    }
+  },
+  "query:2989717a97deb87c230ac5ba206cb08765d05e5e78829f9c0ccb53a2acf2aad1": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "DOI": "10.33364/algoritma/v.22-2.2412",
+          "title": [
+            "Implementasi Kombinasi Metode Inferensi Forward Chaining dan Certainty Factor untuk Diagnosa Penyakit Tanaman Mawar"
+          ],
+          "author": [
+            {
+              "given": "Fitri",
+              "family": "Nuraeni"
+            },
+            {
+              "given": "Puput",
+              "family": "Putri"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                30
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                30
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                30
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Algoritma"
+          ]
+        },
+        {
+          "DOI": "10.22216/jsi.v4i2.3684",
+          "title": [
+            "SISTEM PAKAR DIAGNOSIS PENYAKIT MENULAR  DENGAN METODE FORWARD CHAINING DAN CERTAINTY FACTOR"
+          ],
+          "author": [
+            {
+              "given": "Widyalelisa",
+              "family": "Army"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2018,
+                11,
+                28
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2018,
+                11,
+                28
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2018,
+                11,
+                28
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Sains dan Informatika"
+          ]
+        },
+        {
+          "DOI": "10.35870/jtik.v5i2.180",
+          "title": [
+            "Sistem Diagnosis Penyakit Hipokalemia menggunakan Gabungan Metode Forward Chaining dan Certainty Factor"
+          ],
+          "author": [
+            {
+              "given": "Angga Pratama",
+              "family": "Surya"
+            },
+            {
+              "given": "Fauziah",
+              "family": "Fauziah"
+            },
+            {
+              "given": "Nurhayati",
+              "family": "Nurhayati"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                6,
+                30
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                6,
+                30
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                6,
+                30
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        },
+        {
+          "DOI": "10.35870/jtik.v5i3.188",
+          "title": [
+            "Sistem Pakar Diagnosa Penyakit Tanaman Rambutan dengan Metode Forward Chaining dan Certainty Factor Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Bayu Abrianto",
+              "family": "Risnadi"
+            },
+            {
+              "given": "Fauziah",
+              "family": "Fauziah"
+            },
+            {
+              "given": "Ratih Titi",
+              "family": "Komala Sari"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        },
+        {
+          "DOI": "10.35870/jtik.v5i3.176",
+          "title": [
+            "Penerapan Metode Forward Chaining dan Certainty Factor untuk Mendiagnosa Penyakit Sapi Perah Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Wahyu Eka",
+              "family": "Mahendra"
+            },
+            {
+              "given": "Septi",
+              "family": "Andryana"
+            },
+            {
+              "given": "Winarsih",
+              "family": "Winarsih"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        }
+      ]
+    }
+  },
+  "query:4b69fc797ff61f02c6ab739cba44f44f98b48e58c3937ae808ec84a911f1f3ff": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "DOI": "10.65215/r5bs2d54",
+          "title": [
+            "Attention Is All You Need"
+          ],
+          "author": [
+            {
+              "given": "Ashish",
+              "family": "Vaswani"
+            },
+            {
+              "given": "Noam",
+              "family": "Shazeer"
+            },
+            {
+              "given": "Niki",
+              "family": "Parmar"
+            },
+            {
+              "given": "Jakob",
+              "family": "Uszkoreit"
+            },
+            {
+              "given": "Llion",
+              "family": "Jones"
+            },
+            {
+              "given": "Aidan",
+              "family": "N.Gomez"
+            },
+            {
+              "given": "Lukasz",
+              "family": "Kaiser"
+            },
+            {
+              "given": "Illia",
+              "family": "Polosukhin"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                13
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                13
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.65215/2q58a426",
+          "title": [
+            "Attention Is All You Need"
+          ],
+          "author": [
+            {
+              "given": "Ashish",
+              "family": "Vaswani"
+            },
+            {
+              "given": "Noam",
+              "family": "Shazeer"
+            },
+            {
+              "given": "Niki",
+              "family": "Parmar"
+            },
+            {
+              "given": "Jakob",
+              "family": "Uszkoreit"
+            },
+            {
+              "given": "Llion",
+              "family": "Jones"
+            },
+            {
+              "given": "Aidan",
+              "family": "N.Gomez"
+            },
+            {
+              "given": "Lukasz",
+              "family": "Kaiser"
+            },
+            {
+              "given": "Illia",
+              "family": "Polosukhin"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.65215/mdcm8z23",
+          "title": [
+            "Attention Is All You Need"
+          ],
+          "author": [
+            {
+              "given": "Ashish",
+              "family": "Vaswani"
+            },
+            {
+              "given": "Noam",
+              "family": "Shazeer"
+            },
+            {
+              "given": "Niki",
+              "family": "Parmar"
+            },
+            {
+              "given": "Jakob",
+              "family": "Uszkoreit"
+            },
+            {
+              "given": "Llion",
+              "family": "Jones"
+            },
+            {
+              "given": "Aidan",
+              "family": "N.Gomez"
+            },
+            {
+              "given": "Lukasz",
+              "family": "Kaiser"
+            },
+            {
+              "given": "Illia",
+              "family": "Polosukhin"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.65215/nxvz2v36",
+          "title": [
+            "Attention Is All You Need"
+          ],
+          "author": [
+            {
+              "given": "Ashish",
+              "family": "Vaswani"
+            },
+            {
+              "given": "Noam",
+              "family": "Shazeer"
+            },
+            {
+              "given": "Niki",
+              "family": "Parmar"
+            },
+            {
+              "given": "Jakob",
+              "family": "Uszkoreit"
+            },
+            {
+              "given": "Llion",
+              "family": "Jones"
+            },
+            {
+              "given": "Aidan",
+              "family": "N.Gomez"
+            },
+            {
+              "given": "Lukasz",
+              "family": "Kaiser"
+            },
+            {
+              "given": "Illia",
+              "family": "Polosukhin"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.65215/pc26a033",
+          "title": [
+            "Attention Is All You Need"
+          ],
+          "author": [
+            {
+              "given": "Ashish",
+              "family": "Vaswani"
+            },
+            {
+              "given": "Noam",
+              "family": "Shazeer"
+            },
+            {
+              "given": "Niki",
+              "family": "Parmar"
+            },
+            {
+              "given": "Jakob",
+              "family": "Uszkoreit"
+            },
+            {
+              "given": "Llion",
+              "family": "Jones"
+            },
+            {
+              "given": "Aidan",
+              "family": "N.Gomez"
+            },
+            {
+              "given": "Lukasz",
+              "family": "Kaiser"
+            },
+            {
+              "given": "Illia",
+              "family": "Polosukhin"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                23
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "query:595684402b22c26c0416d8ca8318a76727cba824cd73f1b0a28b803aa1e44cdd": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "DOI": "10.26418/jp.v6i3.40812",
+          "title": [
+            "Sistem Pakar Berbasis Android Diagnosis Penyakit Hepatitis Menggunakan Metode Certainty Factor dengan Penelusuran Forward Chaining"
+          ],
+          "author": [
+            {
+              "given": "Intan Permata",
+              "family": "Sari"
+            },
+            {
+              "given": "Agus",
+              "family": "Priyanto"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                19
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                19
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                19
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Edukasi dan Penelitian Informatika (JEPIN)"
+          ]
+        },
+        {
+          "DOI": "10.35870/jtik.v5i3.188",
+          "title": [
+            "Sistem Pakar Diagnosa Penyakit Tanaman Rambutan dengan Metode Forward Chaining dan Certainty Factor Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Bayu Abrianto",
+              "family": "Risnadi"
+            },
+            {
+              "given": "Fauziah",
+              "family": "Fauziah"
+            },
+            {
+              "given": "Ratih Titi",
+              "family": "Komala Sari"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                20
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        },
+        {
+          "DOI": "10.35870/jtik.v5i1.200",
+          "title": [
+            "Sistem Pakar Deteksi Penyakit Diabetes Mellitus (DM) menggunakan Metode Forward chaining dan Certainty factor Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Yulianti Pratiwi",
+              "family": "Utami"
+            },
+            {
+              "given": "Agung",
+              "family": "Triayudi"
+            },
+            {
+              "given": "Endah Tri",
+              "family": "Esthi Handayani"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                3,
+                30
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                3,
+                30
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                3,
+                30
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal JTIK (Jurnal Teknologi Informasi dan Komunikasi)"
+          ]
+        },
+        {
+          "DOI": "10.31219/osf.io/qu23b",
+          "title": [
+            "Analisis Cara Kerja Sistem Pakar Menggunakan Metode Forward Chaining Untuk Diagnosa Hama Dan Penyakit Tanaman Padi Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Ayu",
+              "family": "Antika"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                1,
+                29
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                1,
+                29
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.47637/justine.v1i1.1317",
+          "title": [
+            "Sistem Pakar Diagnosa Penyakit Tanaman Cabai dan Tomat Menggunakan Metode Forward Chaining di Desa Negeri Agung Selagai Lingga Lampung Tengah Berbasis Android"
+          ],
+          "author": [
+            {
+              "family": "Husniyati"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                15
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                15
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                15
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Sistem, Teknologi, dan Informatika"
+          ]
+        }
+      ]
+    }
+  },
+  "query:dee88edea6cd463369bb23d5d202162e646f787bcced5f116fe3f7fe2b6b845c": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "DOI": "10.33395/jmp.v12i1.12437",
+          "title": [
+            "Sistem Pakar Diagnosis Penyakit dan Hama pada Tanaman Padi dengan Metode Forward Chaining"
+          ],
+          "author": [
+            {
+              "given": "Vit",
+              "family": "Zuraida"
+            },
+            {
+              "given": "Deddy",
+              "family": "Kusbianto"
+            },
+            {
+              "given": "Mohammad Reza",
+              "family": "Pahlevi"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                19
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                19
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                19
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Minfo Polgan"
+          ]
+        },
+        {
+          "DOI": "10.62357/jsit.v5i1.960",
+          "title": [
+            "Sistem Pakar Identifikasi Hama dan Penyakit Tanaman Menggunakan Metode Certainty Factor dan Forward Chaining"
+          ],
+          "author": [
+            {
+              "family": "Firdaus"
+            },
+            {
+              "given": "Hari",
+              "family": "Marfalino"
+            },
+            {
+              "given": "Dinul",
+              "family": "Akhiyar"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                1
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                1
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                1
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Sains Informatika Terapan"
+          ]
+        },
+        {
+          "DOI": "10.37729/intek.v6i1.3029",
+          "title": [
+            "Sistem Pakar Dengan Metode Forward Chaining Untuk Diagnosis Penyakit dan Hama Tanaman Tebu"
+          ],
+          "author": [
+            {
+              "given": "Andre Rahmat",
+              "family": "Kurniawan"
+            },
+            {
+              "given": "Gunadi Dwi",
+              "family": "Nurcahyo"
+            },
+            {
+              "family": "Yuhandri"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                28
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                28
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                28
+              ]
+            ]
+          },
+          "container-title": [
+            "INTEK : Jurnal Informatika dan Teknologi Informasi"
+          ]
+        },
+        {
+          "DOI": "10.31219/osf.io/qu23b",
+          "title": [
+            "Analisis Cara Kerja Sistem Pakar Menggunakan Metode Forward Chaining Untuk Diagnosa Hama Dan Penyakit Tanaman Padi Berbasis Android"
+          ],
+          "author": [
+            {
+              "given": "Ayu",
+              "family": "Antika"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                1,
+                29
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                1,
+                29
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.14710/jtsiskom.5.2.2017.70-75",
+          "title": [
+            "Sistem Pakar Diagnosis Hama dan Penyakit Tanaman Hortikultura dengan Teknik Inferensi Forward dan Backward Chaining"
+          ],
+          "author": [
+            {
+              "given": "Ginanjar Wiro",
+              "family": "Sasmito"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2017,
+                5,
+                2
+              ]
+            ]
+          },
+          "published-online": {
+            "date-parts": [
+              [
+                2017,
+                5,
+                2
+              ]
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2017,
+                5,
+                2
+              ]
+            ]
+          },
+          "container-title": [
+            "Jurnal Teknologi dan Sistem Komputer"
+          ]
+        }
+      ]
+    }
+  }
+}

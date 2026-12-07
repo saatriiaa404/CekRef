@@ -66,6 +66,31 @@ function parseAuthors(value: string, original: Author[]): Author[] {
     });
 }
 
+export interface RecheckRequest {
+  historyId: string;
+  index: number;
+  form: CorrectionForm;
+}
+
+const MAX_ID = 100;
+
+/**
+ * Checks the arguments of the "Cek ulang" server action, which come straight from the browser.
+ * Returns null for anything malformed; form fields that are not strings become empty.
+ */
+export function readRecheckRequest(historyId: unknown, index: unknown, form: unknown): RecheckRequest | null {
+  if (typeof historyId !== "string" || historyId === "" || historyId.length > MAX_ID) return null;
+  if (typeof index !== "number" || !Number.isInteger(index) || index < 0) return null;
+  if (typeof form !== "object" || form === null || Array.isArray(form)) return null;
+  const values = form as Record<string, unknown>;
+  const field = (name: keyof CorrectionForm) => (typeof values[name] === "string" ? (values[name] as string) : "");
+  return {
+    historyId,
+    index,
+    form: { authors: field("authors"), year: field("year"), title: field("title"), venue: field("venue"), doi: field("doi") },
+  };
+}
+
 /** Original text, style and URL never change: only the fields shown in the form are replaced. */
 export function applyCorrection(original: ParsedReference, form: CorrectionForm): ParsedReference {
   return {

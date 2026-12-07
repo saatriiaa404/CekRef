@@ -1,5 +1,5 @@
 // Ties the engine together: split -> parse -> Crossref lookup -> match -> classify.
-// Used by the CLI now and by the Cek page (Phase 3) later.
+// Used by the Cek page (POST /api/check), the CLI (npm run check), and the evaluation (npm run eval).
 import type { CrossrefClient, LookupOutcome } from "../lib/crossref";
 import { classify, type ClassifyContext, type Thresholds } from "./classifier";
 import { pickBest, type MatchOptions } from "./matcher";

@@ -22,6 +22,14 @@ export async function verifyPassword(password: string, passwordHash: string): Pr
   return bcrypt.compare(password, passwordHash);
 }
 
+let dummyHash: Promise<string> | null = null;
+
+/** A bcrypt hash of a random password, made once, compared against when the email is unknown. */
+function dummyPasswordHash(): Promise<string> {
+  dummyHash ??= hashPassword(crypto.randomBytes(16).toString("hex"));
+  return dummyHash;
+}
+
 /** Generates a cryptographically random opaque session token. */
 export function generateSessionToken(): string {
   return crypto.randomBytes(32).toString("base64url");
@@ -71,7 +79,12 @@ export async function authenticateUser(
     where: { email },
     select: { id: true, email: true, role: true, passwordHash: true },
   });
-  if (!user) return null;
+  if (!user) {
+    // Spend the same bcrypt time as for a real account, so response time does not reveal
+    // which emails are registered.
+    await verifyPassword(password, await dummyPasswordHash());
+    return null;
+  }
 
   const valid = await verifyPassword(password, user.passwordHash);
   if (!valid) return null;

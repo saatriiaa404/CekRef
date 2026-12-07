@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkSubmissionAllowed,
   gradeTest,
+  isTestKind,
   summarizeTestScores,
   toPublicQuestions,
   type TestQuestion,
@@ -126,5 +127,13 @@ describe("checkSubmissionAllowed", () => {
 
   it("blocks a second post-test", () => {
     expect(checkSubmissionAllowed("post", { hasPre: true, hasPost: true })).toBe("post_done");
+  });
+});
+
+describe("isTestKind", () => {
+  it("accepts only pre and post, whatever the browser sends", () => {
+    expect(isTestKind("pre")).toBe(true);
+    expect(isTestKind("post")).toBe(true);
+    for (const value of ["x", "PRE", "", null, undefined, 1, {}]) expect(isTestKind(value)).toBe(false);
   });
 });
