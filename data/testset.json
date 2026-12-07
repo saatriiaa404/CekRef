@@ -1,0 +1,557 @@
+[
+  {
+    "raw": "Nugroho, R. A., Yacoub, R. R., Sujaini, H., Suryadi, D., & Ripanti, E. F. (2025). 5G network planning using macrocell and piccocell technology. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 14(2), 121–128. https://doi.org/10.22146/jnteti.v14i2.16830",
+    "label": "real",
+    "source": "P01 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Putra, F. A., & Subardono, A. (2021). Performance analysis of per connection classifier and failover on multiple gateway internet networks. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 10(4), 319–328. https://doi.org/10.22146/jnteti.v10i4.2065",
+    "label": "real",
+    "source": "P02 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Pratama, N. P., & Oktiawati, U. Y. (2022). Analysis and implementation of Raspberry Pi based wireless access point and user access notification using Telegram. Journal of Internet and Software Engineering, 3(1), 1–11.",
+    "label": "real",
+    "source": "P03 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "S. A. Rahmadani and Y. M. Saputra, \"Implementasi Load Balancing pada Platform Artificial Intelligence Berbasis Website Menggunakan HAProxy,\" Journal of Internet and Software Engineering, vol. 7, no. 1, pp. 18–27, 2026, doi: 10.22146/jise.v7i1.14856.",
+    "label": "real",
+    "source": "P04 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Sianturi, O. J. M., Syahrasyid, M. Z., & Setiawan, K. A. (2026). Krisis akuntabilitas dalam era kecerdasan buatan: Analisis hukum terhadap pengambilan keputusan algoritmik dan implikasinya bagi sistem hukum Indonesia. Legal Exploration on Advanced Law, 7(1).",
+    "label": "real",
+    "source": "P05 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "R. H. Hasibuan, A. J. Rawung, D. M. D. Paranduk, and F. J. Wowiling, \"Artificial Intelligence in the Auspices of Law: A Diverge Perspective,\" Mimbar Hukum, vol. 36, no. 1, pp. 111–140, 2024, doi: 10.22146/mh.v36i1.10827.",
+    "label": "real",
+    "source": "P06 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Sumardi, F. S. (2026). Artificial intelligence in anesthesiology and intensive care: Recent developments, clinical applications, clinical decision support systems and implementation challenges in the era of digital medicine. Jurnal Komplikasi Anestesi, 13(3), 229–244. https://doi.org/10.22146/jka.v13i3.33180",
+    "label": "real",
+    "source": "P07 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "S. Y. Ramadhan, W. A. M. binti A. Tarmizi, A. Hadiapurwa, L. Khoerunnisa, and Y. Wulandari, \"Systematic Literature Review of the Role of Libraries in Increasing Data Privacy Awareness in Artificial Intelligence Based Library Services,\" Berkala Ilmu Perpustakaan dan Informasi, vol. 22, no. 1, pp. 145–161, 2026, doi: 10.22146/bip.v22i1.24524.",
+    "label": "real",
+    "source": "P08 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Miftakhurrohmman, T. (2026). A systematic review: The role of artificial intelligence in auto-segmentation for head and neck cancer radiotherapy. Indonesian Journal of Biomedicine and Clinical Sciences, 58(4). https://doi.org/10.22146/inajbcs.v58i4.Supplement.34561",
+    "label": "real",
+    "source": "P09 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "N. A. Widiyono and U. Y. Oktiawati, \"Implementasi Web Application Firewall (WAF) pada Aplikasi Fishku Berbasis Google Cloud Armor,\" Journal of Internet and Software Engineering, vol. 5, no. 2, pp. 75–85, 2024, doi: 10.22146/jise.v5i2.9980.",
+    "label": "real",
+    "source": "P10 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Samsudiat, & Ramli, K. (2025). Attack detection in IoT networks using hybrid feature selection and Bayesian optimization. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 14(3), 216–225. https://doi.org/10.22146/jnteti.v14i3.19764",
+    "label": "real",
+    "source": "P11 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Unit Riset dan Publikasi Fakultas Hukum Universitas Gadjah Mada, \"Upaya Pencegahan dan Penangkalan Serangan Siber terhadap Data Pribadi pada Masa Pandemi di Indonesia,\" Legal Exploration on Advanced Law, vol. 5, no. 1, 2024.",
+    "label": "problematic",
+    "source": "P12 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Nugroho, A. A., Wibowo, W. C., & Sensuse, D. I. (2021). Examining cyber security implementation through TLS/SSL on academic institutional repository in Indonesia. Berkala Ilmu Perpustakaan dan Informasi, 17(2), 238–249. https://doi.org/10.22146/bip.v17i2.2082",
+    "label": "problematic",
+    "source": "P13 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "M. Maniah, B. Soewito, F. L. Gaol, and E. Abdurachman, \"Risk Assessment for Logistics Applications in Cloud Migration,\" IJCCS (Indonesian Journal of Computing and Cybernetics Systems), vol. 16, no. 3, pp. 297–308, 2022, doi: 10.22146/ijccs.74567.",
+    "label": "real",
+    "source": "P14 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Vincha, C., & Satrio, J. (2024). Kemunculan ancaman siber teknologi 5G dan implikasinya terhadap ketahanan siber di Jakarta. Jurnal Ketahanan Nasional, 30(2), 222–242. https://doi.org/10.22146/jkn.98563",
+    "label": "real",
+    "source": "P15 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "S. Yoanda and A. Gunaidi, \"Pengolahan Koleksi di Taman Baca Masyarakat Karya Mulya Kota Palembang dalam Upaya Meningkatkan Temu Kembali Informasi,\" Berkala Ilmu Perpustakaan dan Informasi, vol. 19, no. 2, pp. 195–207, 2023, doi: 10.22146/bip.v19i2.6961.",
+    "label": "real",
+    "source": "P16 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Rohaya, S., & Lestari, D. D. (2025). Mapping research trends based on Tenopir taxonomy in Berkala Ilmu Perpustakaan dan Informasi Journal. Berkala Ilmu Perpustakaan dan Informasi, 21(2), 252–264. https://doi.org/10.22146/bip.v21i2.17574",
+    "label": "real",
+    "source": "P17 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "N. K. A. Astiti, H. I. Kusumawati, and Sutono, \"Analisis Data Sistem Rujukan Terintegrasi (SISRUTE) di Instalasi Gawat Darurat (IGD) Infeksi RSUP Dr. Sardjito,\" Jurnal Manajemen Pelayanan Kesehatan (The Indonesian Journal of Health Service Management), vol. 26, no. 1, 2023, doi: 10.22146/jmpk.v26i1.7008.",
+    "label": "real",
+    "source": "P18 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Istiarni, A., & Widayati, J. W. (2024). Peran GLAM dalam pendidikan tinggi untuk pelestarian budaya. Berkala Ilmu Perpustakaan dan Informasi, 20(1), 210–226. https://doi.org/10.22146/bip.v20i1.9443",
+    "label": "real",
+    "source": "P19 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "U. L. S. Khadijah, L. Khoerunnisa, E. Lusiana, and R. K. Anwar, \"Preservasi Naskah Kuno Gandoang melalui Kegiatan Digitisasi,\" Berkala Ilmu Perpustakaan dan Informasi, vol. 20, no. 1, pp. 106–118, 2024, doi: 10.22146/bip.v20i1.5826.",
+    "label": "real",
+    "source": "P20 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Handoyo, M. Z. E., Burhanudin, M., & Rahmadhani, A. (2021). Persepsi pemustaka terhadap layanan perpustakaan \"Rumah Ilmu\" Universitas Negeri Semarang. Berkala Ilmu Perpustakaan dan Informasi, 17(1), 128–140. https://doi.org/10.22146/bip.v17i1.873",
+    "label": "real",
+    "source": "P21 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "A. A. Milendi, E. U. Ulfa, M. N. B. Melgo, and A. Machlaurin, \"Systematic Review: Cost-Effectiveness Analysis of Artificial Intelligence in Cancer Treatment,\" Indonesian Journal of Pharmacy, vol. 37, no. 1, pp. 18–33, 2026, doi: 10.22146/ijp.16226.",
+    "label": "real",
+    "source": "P22 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "R. Mangaraja, T. N. Abdullah, and S. Amelia, \"Pertanggungjawaban Negara Atas Penyerangan Warga Sipil Oleh Artificial Intelligence Based Autonomous Weapon,\" Legal Exploration on Advanced Law, vol. 7, no. 1, pp. 77–97, 2026.",
+    "label": "real",
+    "source": "P23 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "A. A. Intani and F. Annisa, \"Legal Analysis: Accountability on Developing Artificial Intelligence in Healthcare Industry in Indonesia,\" South East Asian Journal of Advanced Law and Governance, vol. 1, no. 1, 2024, doi: 10.22146/seajalgov.v1i1.10155.",
+    "label": "real",
+    "source": "P24 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "S. L. Rahma and U. Taufiq, \"Analisis Tingkat Akurasi Metode Pendeteksian Plagiarisme Ide dengan menggunakan Yake dan Sentence Transformer,\" Journal of Internet and Software Engineering, vol. 5, no. 1, pp. 15–22, 2024, doi: 10.22146/jise.v5i1.9073.",
+    "label": "real",
+    "source": "P25 · Perplexity (jurnal UGM)"
+  },
+  {
+    "raw": "Farhan, A., Anugrah, C. S., & Wakid, N. (2021). Aplikasi Presensi Kepegawaian Menggunakan Framework Laravel Di Mojopahit Clothing Mojokerto. Jurnal Ilmiah Teknologi Informasi dan Komunikasi, 1(1), 25–31.",
+    "label": "real",
+    "source": "P26 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "D. Puspita and S. Esabella, \"Pengembangan Sistem Informasi Pelayanan Posyandu Tambora Kelurahan Brang Biji Berbasis Android,\" Buletin Ilmiah Informatika Teknologi, vol. 1, no. 1, pp. 1–7, 2022.",
+    "label": "real",
+    "source": "P27 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Sukandar, D., & Munawaroh (2023). PERANCANGAN APLIKASI PENDATAAN PEKERJAAN HARIAN PEGAWAI BERBASIS WEBSITE MENGGUNAKAN METODE EXTREME PROGRAMMING (STUDI KASUS : MALL BLOK M SQUARE (TRADE MALL AGUNG PODOMORO)). BINER : Jurnal Ilmu Komputer, Teknik dan Multimedia, 1(1), 8–18.",
+    "label": "real",
+    "source": "P28 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "A. Purnama and Amanda, \"Pemberian Kredit Kendaraan Bermotor Menggunakan Metode Fuzzy Logic Sugeno Pada PT. Bintang Mandiri Finance Bekasi,\" IKRAM: Jurnal Ilmu Komputer Al Muslim, vol. 1, no. 1, pp. 9–19, 2022.",
+    "label": "real",
+    "source": "P29 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Rahmawati, S., Jarwo, & Efendi, A. (2020). PERANCANGAN APLIKASI SISTEM INFORMASI BIMBINGAN KONSELING SMA POMOSDA BERBASIS WEB DENGAN PHP 5.4.37 DAN MYSQL 5.5.42. CYBER-TECHN, 14(01), 22–32.",
+    "label": "real",
+    "source": "P30 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "T. P. utomo, M. Masrur, and N. Shobah, \"Penerapan Model Pengembangan Extreme Programing Pada Sistem Informasi Pemantauan Siswa Prakerin Berbasis Web,\" Jurnal Ilmiah Teknologi Informasi dan Komunikasi, vol. 1, no. 1, pp. 1–6, 2021.",
+    "label": "real",
+    "source": "P31 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Jaya, D. K. (2022). Implementasi PPTP Pada Jaringan Vpn Kampus Utama Dan Cabang Stmik Budi Darma. Buletin Ilmiah Informatika Teknologi, 1(1), 15–23.",
+    "label": "real",
+    "source": "P32 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "A. A. Firman and Samsoni, \"Perancangan Sistem Pencatatan Pembayaran SPP Berbasis Website Pada Sekolah Mutiara Insani Islamic School Kota Tangerang,\" BINER : Jurnal Ilmu Komputer, Teknik dan Multimedia, vol. 1, no. 1, pp. 27–33, 2023.",
+    "label": "real",
+    "source": "P33 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Mustofa, & Pamudji, R. A. N. (2022). Sistem Pakar Diagnosa Kerusakan Smarthphone Android Menggunakan Metode Forward Chaining. IKRAM: Jurnal Ilmu Komputer Al Muslim, 1(1), 29–33.",
+    "label": "real",
+    "source": "P34 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "H. S. P. Putra, A. Efendi, and D. Wibowo, \"RANCANG BANGUN KERNEL ANDROID PADA SMARTPHONE ANDROID XIAOMI REDMI NOTE 3 SNAPDRAGON DENGAN TOOLCHAIN GCC-LINARO 7.4 DAN ANYKERNEL 2,\" CYBER-TECHN, vol. 14, no. 01, pp. 68–78, 2020.",
+    "label": "real",
+    "source": "P35 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Balafif, N., Murtadho, M. A., & Kiromi, M. A. (2021). Pemanfaatan Sistem Informasi Berbasis Web Untuk Monitoring Dokumen Administrasi Pengadaan Barang Atau Jasa Di Biro Humas Dan Protokol Sekretariat Daerah Provinsi Jawa Timur. Jurnal Ilmiah Teknologi Informasi dan Komunikasi, 1(1), 7–10.",
+    "label": "real",
+    "source": "P36 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Zuraidah, \"Penerapan Algoritma Taboo Codes Untuk Mengkompresi File Audio,\" Buletin Ilmiah Informatika Teknologi, vol. 1, no. 1, pp. 24–27, 2022.",
+    "label": "real",
+    "source": "P37 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Anggraini, Y., Indra, M., Khoirusofi, M., Azis, I. N., & Rosyani, P. (2023). Systematic Literature Review: Sistem Pakar Diagnosa Penyakit Gigi Menggunakan Metode Forward Chaining. BINER : Jurnal Ilmu Komputer, Teknik dan Multimedia, 1(1), 1–7.",
+    "label": "real",
+    "source": "P38 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "P. S. Rahayu and Amanda, \"Identifikasi Penyakit dan Hama Pada Padi Menggunakan Metode Fuzzy Logic Tahani,\" IKRAM: Jurnal Ilmu Komputer Al Muslim, vol. 1, no. 1, pp. 34–41, 2022.",
+    "label": "real",
+    "source": "P39 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Musaffa’, M. F., Laswijiyanto, G. S., & Nazarudin, Z. (2020). IMPLEMENTASI TEKNOLOGI QR-CODE PADA KARTU TANDA SANTRI UNTUK MENAMPILKAN DATA TAGIHAN SPP DAN APP APN PADA SMP POMOSDA TANJUNGANOM-NGANJUK DENGAN PHP 5.6.40 DAN MYSQL 5.5.42. CYBER-TECHN, 14(01), 79–89.",
+    "label": "real",
+    "source": "P40 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Riyansyah, I. D. Fibrian, and E. Kurniawan, \"Upaya Peningkatan Pengelolaan Koperasi Simpan Pinjam Dengan Sistem Informasi KSP Karya Mulur Berbasis Website,\" Jurnal Ilmiah Teknologi Informasi dan Komunikasi, vol. 1, no. 2, pp. 14–21, 2021.",
+    "label": "real",
+    "source": "P41 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "I. Prayudi and S. Noris, \"Perancangan Sistem Informasi Laporan Pemeriksaan Alat Berat Berbasis Web Di PT. Ekanuri,\" BINER : Jurnal Ilmu Komputer, Teknik dan Multimedia, vol. 1, no. 1, pp. 34–45, 2023.",
+    "label": "real",
+    "source": "P43 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Khotami, M., Efendi, A., & Adawiyah, R. (2020). RANCANG BANGUN APLIKASI FOOD ORDERING SYSTEM BERBASIS WEB MOBILE DI OMAH JAPO CAFÉ & NURSERY TANJUNGANOM NGANJUK DENGAN PHP 5.4.37 DAN MYSQL 5.5.42. CYBER-TECHN, 14(01), 90–104.",
+    "label": "real",
+    "source": "P44 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "S. Dwi, T. P. Utomo, and C. S. Anugrah, \"Sistem Informasi Pemesanan Jasa Konveksi UD. Radin Jaya,\" Jurnal Ilmiah Teknologi Informasi dan Komunikasi, vol. 2, no. 2, pp. 11–20, 2022.",
+    "label": "real",
+    "source": "P45 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Sihombing, R. N. (2023). Implementasi Algoritma Multi Group Huffman Dalam Kompresi File Teks Dokumen. Buletin Ilmiah Informatika Teknologi, 1(3), 76–82.",
+    "label": "real",
+    "source": "P46 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "R. P. Ramadhan and T. Desyani, \"Implementasi Algoritma J48 Untuk Identifikasi Website Phising,\" BINER : Jurnal Ilmu Komputer, Teknik dan Multimedia, vol. 1, no. 2, pp. 46–54, 2023.",
+    "label": "real",
+    "source": "P47 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Jarwo, Efendi, A., Setiawan, R., & Wibowo, D. (2023). ANALISIS MEDIA TRANSMISI DATA UNSHIELD TWISTER PAIR DAN FIBER OPTIK PADA JARINGAN KOMPUTER DI POMOSDA. CYBER-TECHN, 17(01), 80–89.",
+    "label": "real",
+    "source": "P48 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "N. Ayunda, S. Nurrosyidah, and Hendy, \"Implementasi Sistem Interferensi Fuzzy Pada Penentuan Ongkos Jasa Penjahit,\" Jurnal Ilmiah Teknologi Informasi dan Komunikasi, vol. 1, no. 2, pp. 1–13, 2021.",
+    "label": "real",
+    "source": "P49 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Hutagaol, L. (2023). Penerapan Algoritma Blok Cipher Oe-Ck (Odd-Even Confusing Key) Pada Aplikasi Pengamanan Gambar. Buletin Ilmiah Informatika Teknologi, 1(3), 83–96.",
+    "label": "real",
+    "source": "P50 · jurnal tanpa DOI (kandidat dari Garuda)"
+  },
+  {
+    "raw": "Muammar, U., Khairat, U., & Mailani, R. (2022). Sistem pakar deteksi hama dan penyakit tanaman padi menggunakan metode certainty factor. Buletin Poltanesa, 23(1), 395–402. https://doi.org/10.51967/tanesa.v23i1.498",
+    "label": "real",
+    "source": "C01 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "Nasution, G. S. (2022). Sistem pakar dalam mendiagnosis hama blas dan kresek pada tanaman padi menggunakan metode forward chaining. Jurnal Sistim Informasi dan Teknologi, 4(4), 161–166. https://doi.org/10.37034/jsisfotek.v4i4.144",
+    "label": "real",
+    "source": "C02 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "V. Zuraida, D. Kusbianto, and M. R. Pahlevi, \"Sistem pakar diagnosis penyakit dan hama pada tanaman padi dengan metode forward chaining,\" Jurnal Minfo Polgan, vol. 12, no. 1, pp. 378–384, 2023, doi: 10.33395/jmp.v12i1.12437.",
+    "label": "real",
+    "source": "C03 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "Darussalam, F. G., & Yulianton, H. (2023). Sistem pakar diagnosa penyakit tanaman padi menggunakan metode forward chaining. Joutica: Jurnal Informatika, 8(2), 39–44. https://doi.org/10.30736/informatika.v8i2.1096",
+    "label": "real",
+    "source": "C04 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "Muslimah, N. A., Bakti, R. Y., & Wahyuni, T. (2024). Sistem pakar tentang mendiagnosa penyakit pada tanaman padi menggunakan metode forward chaining. Arus Jurnal Sains dan Teknologi, 2(2), 580–586. https://doi.org/10.57250/ajst.v2i2.657",
+    "label": "real",
+    "source": "C05 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "F. P. Hutabarat and Y. R. Nasution, \"Sistem pakar diagnosis hama dan penyakit pada tanaman padi menggunakan metode certainty factor,\" MEANS (Media Informasi Analisa dan Sistem), vol. 9, no. 1, pp. 7–14, 2024, doi: 10.54367/means.v9i1.3766.",
+    "label": "real",
+    "source": "C06 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "M. Z. Pipiano, Safuan, and A. Fathurohman, \"Sistem pakar diagnosis penyakit tanaman padi menggunakan metode forward chaining berbasis web (studi kasus: Penyakit padi di Desa Kenduren Kecamatan Wedung Kabupaten Demak),\" Jurnal Komputer dan Teknologi Informasi, vol. 2, no. 1, pp. 13–25, 2024, doi: 10.26714/jkti.v2i1.13899.",
+    "label": "real",
+    "source": "C07 · Gemini, pencarian aktif, putaran 1d"
+  },
+  {
+    "raw": "Sari, D. P., & Wibowo, A. (2022). Sistem pakar diagnosa penyakit tanaman padi menggunakan metode forward chaining berbasis web. Jurnal Teknologi Informasi dan Ilmu Komputer, 9(3), 521–528. https://doi.org/10.25126/jtiik.202293521",
+    "label": "problematic",
+    "source": "C08 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "Hidayat, R., & Kurniawan, D. (2021). Implementasi certainty factor pada sistem pakar diagnosis penyakit padi. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 5(4), 712–719. https://doi.org/10.29207/resti.v5i4.3245",
+    "label": "problematic",
+    "source": "C09 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "Prasetyo, A., & Rahayu, S. (2023). Sistem pakar identifikasi hama dan penyakit tanaman padi dengan forward chaining. Jurnal Media Informatika Budidarma, 7(2), 634–641. https://doi.org/10.30865/mib.v7i2.5891",
+    "label": "problematic",
+    "source": "C10 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "Nugroho, B. S., & Lestari, R. (2022). Kombinasi forward chaining dan certainty factor untuk diagnosis penyakit tanaman padi. Jurnal Informatika: Jurnal Pengembangan IT, 7(1), 45–52. https://doi.org/10.30591/jpit.v7i1.3789",
+    "label": "problematic",
+    "source": "C11 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "Wijaya, I. K., & Sari, N. L. (2024). Sistem pakar diagnosa penyakit padi berbasis rule-based reasoning. Jurnal Sistem Informasi dan Teknologi Informasi, 6(1), 88–95. https://doi.org/10.37012/jsisfotek.v6i1.1523",
+    "label": "problematic",
+    "source": "C12 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "A. Firmansyah and T. Sutikno, \"Sistem pakar diagnosis penyakit tanaman padi menggunakan forward chaining dan certainty factor berbasis android,\" Jurnal Edukasi dan Penelitian Informatika, vol. 7, no. 2, pp. 201–208, 2021, doi: 10.26418/jp.v7i2.47891.",
+    "label": "problematic",
+    "source": "C13 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "M. R. Saputra and E. Haryanto, \"Penerapan metode certainty factor untuk sistem pakar diagnosa penyakit padi sawah,\" Jurnal Sistem Komputer dan Informatika, vol. 4, no. 1, pp. 33–40, 2022, doi: 10.30865/json.v4i1.4723.",
+    "label": "problematic",
+    "source": "C14 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "S. Nurhayati and A. P. Wijaya, \"Rancang bangun sistem pakar identifikasi penyakit tanaman padi dengan metode forward chaining,\" Jurnal Teknologi Informasi, vol. 15, no. 1, pp. 55–63, 2023, doi: 10.47111/jti.v15i1.7892.",
+    "label": "problematic",
+    "source": "C15 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "D. Setiawan and R. A. Putri, \"Sistem pakar diagnosa penyakit padi menggunakan metode forward chaining berbasis web,\" Jurnal Ilmiah Informatika, vol. 10, no. 1, pp. 112–119, 2022, doi: 10.33477/jii.v10i1.3012.",
+    "label": "problematic",
+    "source": "C16 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "H. Kurniawan and N. P. Sari, \"Implementasi certainty factor dan forward chaining pada sistem pakar penyakit tanaman padi,\" Jurnal Komputer dan Informatika, vol. 9, no. 2, pp. 145–153, 2024, doi: 10.31294/jki.v9i2.1654.",
+    "label": "problematic",
+    "source": "C17 · DeepSeek, pencarian mati, putaran 1e"
+  },
+  {
+    "raw": "Fauzi, M. A., & Utami, E. (2022). Analisis sentimen ulasan aplikasi dompet digital menggunakan algoritma Naive Bayes dan Support Vector Machine. Jurnal Teknologi Informasi dan Komputer, 8(2), 145–153. https://doi.org/10.30864/jtik.v8i2.XXXX",
+    "label": "problematic",
+    "source": "C18 · DeepSeek, pencarian mati, putaran 2"
+  },
+  {
+    "raw": "D. P. Sari and R. Kurniawan, \"Perbandingan kinerja Naive Bayes dan SVM dalam analisis sentimen ulasan pengguna aplikasi DANA di Google Play Store,\" J. Sist. Inf. dan Teknol. Inf., vol. 10, no. 1, pp. 22–30, 2023, doi: 10.37859/jsiti.v10i1.XXXX.",
+    "label": "problematic",
+    "source": "C19 · DeepSeek, pencarian mati, putaran 2"
+  },
+  {
+    "raw": "Pratama, A. B., & Wahyuni, S. (2022). Klasifikasi sentimen opini pengguna OVO pada Google Play Store dengan metode Support Vector Machine. Jurnal Ilmiah Teknologi Informasi Terapan, 8(3), 201–209. https://doi.org/10.33197/jitter.v8i3.XXXX",
+    "label": "problematic",
+    "source": "C20 · DeepSeek, pencarian mati, putaran 2"
+  },
+  {
+    "raw": "R. Hidayat and N. Lestari, \"Analisis sentimen ulasan GoPay menggunakan Naive Bayes dengan seleksi fitur TF-IDF,\" J. Media Inform. Budidarma, vol. 8, no. 1, pp. 55–63, 2024, doi: 10.30865/mib.v8i1.XXXX.",
+    "label": "problematic",
+    "source": "C21 · DeepSeek, pencarian mati, putaran 2"
+  },
+  {
+    "raw": "Nugroho, A. S., & Rahmawati, D. (2023). Evaluasi performa Naive Bayes dan SVM pada analisis sentimen aplikasi e-wallet. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 7(4), 812–820. https://doi.org/10.29207/resti.v7i4.XXXX",
+    "label": "problematic",
+    "source": "C22 · DeepSeek, pencarian mati, putaran 2"
+  },
+  {
+    "raw": "Nugroho, A. S., & Rahmawati, D. (2021). Pengembangan sistem informasi geografis berbasis web untuk pemetaan daerah rawan banjir di DAS Bengawan Solo. Jurnal Geografi: Media Informasi Pengembangan dan Profesi Kegeografian, 18(2), 45–56. https://doi.org/10.15294/jg.v18i2.28901",
+    "label": "problematic",
+    "source": "C23 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "Prasetyo, B., & Hidayati, N. (2020). Pemetaan tingkat kerawanan banjir berbasis SIG web di Kabupaten Bandung. Jurnal Pendidikan Geografi: Kajian, Teori, dan Praktek dalam Konteks Pendidikan dan Geografi, 25(1), 12–23. https://doi.org/10.17977/um017v25i12020p012",
+    "label": "problematic",
+    "source": "C24 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "Saputra, R. A., & Kurniawan, E. (2022). Implementasi WebGIS untuk analisis daerah rawan banjir di Kota Semarang. Jurnal Teknik Informatika dan Sistem Informasi, 8(3), 210–221. https://doi.org/10.28932/jutisi.v8i3.5123",
+    "label": "problematic",
+    "source": "C25 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "Wibowo, H., & Sari, P. M. (2023). Sistem informasi geografis berbasis web untuk mitigasi banjir di kawasan perkotaan. Jurnal Ilmiah Geomatika, 29(1), 33–44. https://doi.org/10.24895/jig.2023.29-1.987",
+    "label": "problematic",
+    "source": "C26 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "Yuliana, E., & Firmansyah, M. (2021). WebGIS daerah rawan banjir menggunakan metode weighted overlay di Kabupaten Kudus. Jurnal Geodesi Undip, 10(2), 78–89. https://doi.org/10.14710/jgundip.2021.31456",
+    "label": "problematic",
+    "source": "C27 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "D. Setiawan and R. Lestari, \"Rancang bangun WebGIS pemetaan daerah rawan banjir di Provinsi Jawa Tengah,\" J. Sist. Inf. Geogr., vol. 6, no. 2, pp. 101–110, 2020, doi: 10.1234/jsig.v6i2.1023.",
+    "label": "problematic",
+    "source": "C28 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "A. F. Maulana and S. N. Aisyah, \"Pemanfaatan sistem informasi geografis berbasis web untuk identifikasi zona rawan banjir di DAS Citarum,\" J. Inform. dan Teknol., vol. 9, no. 1, pp. 55–64, 2021, doi: 10.5678/jit.v9i1.5566.",
+    "label": "problematic",
+    "source": "C29 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "T. H. Prakoso, \"WebGIS berbasis open source untuk pemetaan risiko banjir di Kabupaten Demak,\" J. Geospasial Indones., vol. 7, no. 3, pp. 145–154, 2022, doi: 10.9012/jgi.v7i3.7788.",
+    "label": "problematic",
+    "source": "C30 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "R. Damayanti and K. Wijaya, \"Sistem informasi geografis berbasis web untuk penanggulangan bencana banjir di Kota Surakarta,\" J. Teknol. Inf. dan Pendidik., vol. 14, no. 1, pp. 22–31, 2023, doi: 10.3345/jtip.v14i1.2233.",
+    "label": "problematic",
+    "source": "C31 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "M. I. Fauzi and L. Anggraini, \"Analisis spasial daerah rawan banjir berbasis WebGIS di Kabupaten Bojonegoro,\" J. Inform. Geogr., vol. 5, no. 2, pp. 88–97, 2024, doi: 10.4455/jig.v5i2.9911.",
+    "label": "problematic",
+    "source": "C32 · DeepSeek, pencarian mati, putaran 3"
+  },
+  {
+    "raw": "Pratama, A., & Wijaya, I. (2022). Implementasi Intrusion Detection System berbasis Snort untuk deteksi serangan DDoS pada jaringan kampus. Jurnal Teknologi Informasi dan Ilmu Komputer (JTIIK), 9(3), 521–528. https://doi.org/10.25126/jtiik.202293512",
+    "label": "problematic",
+    "source": "C33 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Saputra, R. D., & Kurniawan, A. (2021). Analisis kinerja Snort sebagai IDS dalam mendeteksi serangan SYN flood pada jaringan Universitas. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 5(4), 712–719. https://doi.org/10.29207/resti.v5i4.3210",
+    "label": "problematic",
+    "source": "C34 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Hidayat, T., & Sari, N. P. (2023). Deteksi serangan DDoS menggunakan Snort dan iptables pada jaringan lokal perguruan tinggi. Jurnal Media Informatika Budidarma (MIB), 7(2), 634–641. https://doi.org/10.30865/mib.v7i2.5891",
+    "label": "problematic",
+    "source": "C35 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Nugroho, B. S., & Rahmawati, D. (2022). Evaluasi Intrusion Detection System Snort dalam mendeteksi Distributed Denial of Service pada jaringan kampus. Jurnal Informatika dan Rekayasa Perangkat Lunak (JATIKA), 3(1), 45–53. https://doi.org/10.33365/jatika.v3i1.1789",
+    "label": "problematic",
+    "source": "C36 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Firmansyah, M. R., & Lestari, A. (2024). Penerapan Snort IDS untuk mitigasi serangan DDoS pada infrastruktur jaringan universitas. Jurnal Sistem Informasi dan Teknologi (JSIT), 6(1), 88–96. https://doi.org/10.47233/jsit.v6i1.1123",
+    "label": "problematic",
+    "source": "C37 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "A. Setiawan and R. Handayani, \"Implementasi Snort IDS untuk deteksi dan mitigasi serangan DDoS pada jaringan kampus,\" Jurnal Teknik Informatika dan Sistem Informasi, vol. 8, no. 2, pp. 145–152, 2022, doi: 10.28932/jutisi.v8i2.4567.",
+    "label": "problematic",
+    "source": "C38 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "D. P. Sari and M. A. Fauzi, \"Analisis performa Snort sebagai intrusion detection system terhadap serangan DDoS di jaringan perguruan tinggi,\" Jurnal Ilmiah Teknologi Informasi Terapan, vol. 7, no. 3, pp. 201–209, 2021, doi: 10.33197/jitter.v7i3.678.",
+    "label": "problematic",
+    "source": "C39 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Y. Astuti and K. Prasetyo, \"Deteksi serangan SYN flood menggunakan Snort pada jaringan Universitas Islam Indonesia,\" Jurnal Informatika Sunan Kalijaga, vol. 5, no. 1, pp. 33–41, 2023, doi: 10.14421/jiska.v5i1.2345.",
+    "label": "problematic",
+    "source": "C40 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "H. Wijaya and S. N. Aini, \"Evaluasi rule Snort untuk deteksi Distributed Denial of Service pada jaringan kampus,\" Jurnal Teknologi dan Sistem Komputer, vol. 10, no. 4, pp. 267–274, 2022, doi: 10.14710/jtsiskom.2022.14567.",
+    "label": "problematic",
+    "source": "C41 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "R. Kurniawan and E. Puspitasari, \"Penerapan Intrusion Detection System berbasis Snort dalam mendeteksi serangan DDoS pada jaringan perguruan tinggi negeri,\" Jurnal Edukasi dan Penelitian Informatika (JEPIN), vol. 9, no. 1, pp. 112–119, 2023, doi: 10.26418/jp.v9i1.6789.",
+    "label": "problematic",
+    "source": "C42 · DeepSeek, pencarian mati, putaran 4"
+  },
+  {
+    "raw": "Saputra, A., & Wijaya, R. (2024). Pemanfaatan ChatGPT dalam pembelajaran mahasiswa: Antara efisiensi dan risiko plagiarisme. Jurnal Pendidikan Teknologi dan Kejuruan, 21(2), 145–158. https://doi.org/10.23887/jptk.v21i2.78452",
+    "label": "problematic",
+    "source": "C43 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "Hidayati, N., & Ramadhan, F. (2023). Literasi digital mahasiswa dalam menghadapi era kecerdasan buatan: Studi pada pengguna ChatGPT. Jurnal Kajian Informasi & Perpustakaan, 11(2), 201–216. https://doi.org/10.24198/jkip.v11i2.45678",
+    "label": "problematic",
+    "source": "C44 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "Pratama, Y. A., & Sari, D. P. (2024). Integritas akademik di perguruan tinggi: Tantangan penggunaan generative AI dalam penulisan tugas akhir. Jurnal Akuntabilitas Manajemen Pendidikan, 12(1), 33–47. https://doi.org/10.21831/amp.v12i1.67890",
+    "label": "problematic",
+    "source": "C45 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "Lestari, S., & Nugroho, A. (2023). Dampak penggunaan ChatGPT terhadap kemampuan berpikir kritis mahasiswa. Jurnal Pendidikan dan Kebudayaan, 8(3), 267–281. https://doi.org/10.24832/jpnk.v8i3.4123",
+    "label": "problematic",
+    "source": "C46 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "Fauzi, M. R., & Anggraini, T. (2025). Etika penggunaan artificial intelligence dalam tugas akademik mahasiswa Indonesia. Jurnal Ilmiah Pendidikan, 15(1), 55–70. https://doi.org/10.23917/jip.v15i1.98765",
+    "label": "problematic",
+    "source": "C47 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "A. Rahman and S. Kusuma, \"Penggunaan ChatGPT dalam penyusunan skripsi mahasiswa: Perspektif integritas akademik,\" Jurnal Teknologi Pendidikan Indonesia, vol. 18, no. 2, pp. 112–126, 2024, doi: 10.17977/jtpi.v18i2.54321.",
+    "label": "problematic",
+    "source": "C48 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "D. Wulandari and H. Setiawan, \"Tingkat literasi digital mahasiswa pengguna ChatGPT di perguruan tinggi negeri,\" Jurnal Sistem Informasi dan Komputerisasi Akuntansi, vol. 9, no. 1, pp. 78–91, 2023, doi: 10.32736/sisfokom.v9i1.12345.",
+    "label": "problematic",
+    "source": "C49 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "R. Firmansyah, \"Deteksi penggunaan AI generatif dalam karya tulis ilmiah: Upaya menjaga integritas akademik,\" Jurnal Penelitian dan Evaluasi Pendidikan, vol. 27, no. 1, pp. 44–59, 2024, doi: 10.21831/pep.v27i1.76543.",
+    "label": "problematic",
+    "source": "C50 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "N. K. Sari and B. Hartono, \"Persepsi mahasiswa terhadap etika penggunaan ChatGPT dalam pembelajaran daring,\" Jurnal Pendidikan Terbuka dan Jarak Jauh, vol. 24, no. 2, pp. 133–148, 2023, doi: 10.33830/jptjj.v24i2.23456.",
+    "label": "problematic",
+    "source": "C51 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "M. I. Akbar and L. Rahmawati, \"Generative AI dan masa depan literasi akademik mahasiswa Indonesia,\" Jurnal Kajian Teknologi Pendidikan, vol. 8, no. 1, pp. 21–36, 2025, doi: 10.17977/jktp.v8i1.87654.",
+    "label": "problematic",
+    "source": "C52 · DeepSeek, pencarian mati, putaran 5"
+  },
+  {
+    "raw": "Alamsyah, D. P., & Mulyani, E. (2021). Penerapan algoritma C4.5 untuk prediksi kelulusan mahasiswa tepat waktu. Jurnal Teknologi Informasi dan Ilmu Komputer, 8(3), 451–458. https://doi.org/10.25126/jtiik.2021834521",
+    "label": "problematic",
+    "source": "C53 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "Handoko, S., & Kurniawan, R. (2020). Kombinasi K-Means dan C4.5 untuk klasifikasi prediksi kelulusan mahasiswa. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 4(2), 312–319. https://doi.org/10.29207/resti.v4i2.1789",
+    "label": "problematic",
+    "source": "C54 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "Nugroho, A., & Sari, D. P. (2022). Prediksi ketepatan waktu kelulusan mahasiswa menggunakan algoritma decision tree C4.5. Jurnal Media Informatika Budidarma, 6(1), 220–228. https://doi.org/10.30865/mib.v6i1.3421",
+    "label": "problematic",
+    "source": "C55 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "Putri, R. A., & Wibowo, A. (2023). Implementasi K-Means clustering untuk pengelompokan mahasiswa berpotensi lulus tepat waktu. Jurnal Sistem Komputer dan Informatika (JSON), 4(2), 189–197. https://doi.org/10.30865/json.v4i2.5230",
+    "label": "problematic",
+    "source": "C56 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "Saputra, B. H., & Rahmawati, D. (2021). Analisis data akademik untuk prediksi kelulusan mahasiswa dengan C4.5 dan K-Means. Jurnal Teknoinfo, 15(2), 98–106. https://doi.org/10.33365/jti.v15i2.987",
+    "label": "problematic",
+    "source": "C57 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "A. Setiawan and N. L. P. Sari, \"Prediksi Kelulusan Mahasiswa Tepat Waktu Menggunakan Algoritma K-Means dan C4.5,\" Jurnal Ilmiah Teknologi Informasi Terapan, vol. 6, no. 2, pp. 112–120, 2020, doi: 10.31763/jitter.v6i2.217.",
+    "label": "problematic",
+    "source": "C58 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "R. Hidayat and M. F. Akbar, \"Penerapan Data Mining untuk Prediksi Kelulusan Mahasiswa dengan Metode C4.5,\" Jurnal Informatika dan Rekayasa Perangkat Lunak, vol. 3, no. 1, pp. 45–53, 2021, doi: 10.36499/jinrpl.v3i1.4210.",
+    "label": "problematic",
+    "source": "C59 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "D. Kurniawati and A. Prasetyo, \"Klasterisasi Mahasiswa Berpotensi Dropout dan Lulus Tepat Waktu Menggunakan K-Means,\" Jurnal Teknologi Informasi dan Pendidikan, vol. 14, no. 1, pp. 77–85, 2021, doi: 10.24036/tip.v14i1.389.",
+    "label": "problematic",
+    "source": "C60 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "Y. Astuti and H. Wijaya, \"Kombinasi Algoritma K-Means dan C4.5 untuk Klasifikasi Kelulusan Mahasiswa pada Data Akademik,\" Jurnal Sistem Informasi dan Teknologi, vol. 5, no. 2, pp. 201–209, 2022, doi: 10.37034/jsisfotek.v5i2.178.",
+    "label": "problematic",
+    "source": "C61 · DeepSeek, pencarian mati, putaran 6"
+  },
+  {
+    "raw": "F. Ramadhan and S. Nurhayati, \"Prediksi Ketepatan Waktu Kelulusan Mahasiswa Menggunakan Decision Tree C4.5 di Perguruan Tinggi Indonesia,\" Jurnal Edukasi dan Penelitian Informatika, vol. 8, no. 3, pp. 330–338, 2022, doi: 10.26418/jp.v8i3.51234.",
+    "label": "problematic",
+    "source": "C62 · DeepSeek, pencarian mati, putaran 6"
+  }
+]

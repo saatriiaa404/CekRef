@@ -15,7 +15,8 @@
     "seed:admin": "tsx scripts/seed-admin.ts",
     "postinstall": "prisma generate",
     "check": "tsx scripts/check.ts",
-    "crossref:record": "tsx scripts/record-crossref-fixtures.ts"
+    "crossref:record": "tsx scripts/record-crossref-fixtures.ts",
+    "testset:build": "tsx scripts/build-testset.ts"
   },
   "dependencies": {
     "@prisma/adapter-libsql": "7.10.1",

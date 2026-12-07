@@ -93,7 +93,7 @@ Setiap hasil menyertakan `reasons[]` berbahasa Indonesia, mis. "Tahun berbeda (i
 
 ## 6. Evaluasi
 
-- Set uji di `data/testset.json`: `[{ raw, label: "real" | "problematic", source }]`. **Diisi manual oleh tim** (referensi asli diambil dari jurnal sungguhan termasuk SINTA; referensi bermasalah dari ChatGPT yang sudah dicek manual). Claude Code tidak boleh mengarang isi set uji.
+- Set uji di `data/testset.json`: `[{ raw, label: "real" | "problematic", source }]`. **Diisi manual oleh tim** (referensi asli diambil dari jurnal sungguhan termasuk SINTA, kandidatnya boleh dikumpulkan dengan bantuan alat seperti Perplexity atau skrip pencarian asalkan caranya dicatat; referensi bermasalah dari alat AI generatif seperti ChatGPT, Gemini, atau DeepSeek yang sudah dicek manual; alat, model, dan status pencarian web tiap putaran dicatat di `data/verifikasi-testset.md`). Claude Code tidak boleh mengarang isi set uji, dan label tidak boleh ditentukan dengan CekRef sendiri.
 - `npm run eval` menghitung precision, recall, F1 (kelas positif = bermasalah, yakni label selain Cocok), confusion matrix, rata-rata waktu per entri, untuk kedua `TITLE_METHOD`. Output ke `reports/eval-<tanggal>.md`.
 
 ## 7. Keamanan & privasi

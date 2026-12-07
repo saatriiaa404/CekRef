@@ -364,7 +364,8 @@ Proyek ini disiapkan untuk dikerjakan bersama Claude Code. CLAUDE.md dibaca otom
 - Kerjakan **satu fase per sesi**, memakai prompt yang ada di [PROMPTS.md](../PROMPTS.md).
 - Minta Claude **menunjukkan rencana dulu** sebelum menulis kode.
 - **Pahami kode yang dihasilkan.** Dosen akan bertanya, dan setiap anggota harus bisa menjelaskan bagiannya sendiri. Prompt "Jelaskan cara kerja … baris per baris" di PROMPTS.md membantu untuk ini.
-- Konten tes, materi edukasi, dan isi `data/testset.json` **ditulis sendiri**, bukan oleh AI.
+- Konten tes dan materi edukasi **ditulis sendiri**, bukan oleh AI.
+- Isi `data/testset.json` **dicek dan dilabeli sendiri**. Kandidatnya boleh dikumpulkan dengan bantuan alat (Perplexity, alat AI generatif, atau skrip pencarian), asalkan caranya dicatat di `data/verifikasi-testset.md`. AI tidak boleh mengarang entri, dan label tidak boleh ditentukan dengan CekRef.
 
 ---
 
