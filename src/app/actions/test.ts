@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { loadTestQuestions } from "@/lib/content";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
-import { checkSubmissionAllowed, gradeTest, type TestKind } from "@/lib/test-scoring";
+import { checkSubmissionAllowed, gradeTest, isTestKind, type TestKind } from "@/lib/test-scoring";
 
 export interface TestFormState {
   error?: string;
@@ -18,6 +18,9 @@ export async function submitTestAction(
   _prevState: TestFormState,
   formData: FormData,
 ): Promise<TestFormState> {
+  if (!isTestKind(kind)) {
+    return { error: "Jenis tes tidak dikenal." };
+  }
   const user = await getCurrentUser();
   if (!user) {
     redirect("/masuk");
