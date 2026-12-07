@@ -1,4 +1,4 @@
-// Evaluation metrics, written by hand (CLAUDE.md section 6).
+// Evaluation metrics, written by hand (docs/SPESIFIKASI.md section 6).
 // Positive class = "problematic": any CekRef label other than "match" (Cocok) counts as a positive prediction.
 import type { TitleMethod } from "../config";
 import type { MatchLabel } from "../engine/types";
@@ -69,7 +69,7 @@ export interface SweepRow extends Scores {
 
 /**
  * Best row by F1. Ties go to fewer false positives (real references not confirmed,
- * CLAUDE.md principle 1), then to the threshold closest to the current one, then to the current method.
+ * docs/SPESIFIKASI.md principle 1), then to the threshold closest to the current one, then to the current method.
  */
 export function recommend(rows: SweepRow[], current: { method: TitleMethod; threshold: number }): SweepRow | null {
   const EPSILON = 1e-9;

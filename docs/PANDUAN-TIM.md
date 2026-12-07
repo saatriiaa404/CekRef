@@ -2,7 +2,7 @@
 
 Dokumen ini untuk kedua anggota tim: apa proyeknya, sampai mana progresnya, siapa mengerjakan apa, cara menjalankan proyek di laptop sendiri, dan cara bekerja bersama di GitHub.
 
-> Spesifikasi resmi tetap [CLAUDE.md](../CLAUDE.md). Bila panduan ini berbeda dengan CLAUDE.md, ikuti CLAUDE.md lalu perbarui panduan ini.
+> Spesifikasi resmi tetap [SPESIFIKASI.md](SPESIFIKASI.md). Bila panduan ini berbeda dengan spesifikasi, ikuti spesifikasi lalu perbarui panduan ini.
 
 **Isi**
 1. [Tentang proyek](#1-tentang-proyek)
@@ -141,7 +141,7 @@ Fase 4 tidak membutuhkan Crossref, jadi B bisa langsung mulai. Fase 3 (UI) menam
 > Penjelasan lengkap setiap tugas, aturan, urutan PR, dan kriteria selesai ada di [FASE-3-4.md](FASE-3-4.md).
 
 - [ ] Terima undangan collaborator, lalu setup laptop (lihat [bagian 4](#4-menjalankan-proyek-di-laptop-sendiri)).
-- [ ] Baca CLAUDE.md, panduan ini, dan DECISIONS.md. Jalankan `npm test` dan pastikan semua lulus.
+- [ ] Baca SPESIFIKASI.md, panduan ini, dan DECISIONS.md. Jalankan `npm test` dan pastikan semua lulus.
 - [ ] **Fase 4:**
   - [ ] Model `User`, `CheckHistory`, `TestScore` di Prisma.
   - [ ] Register/login (bcrypt, cookie httpOnly + sameSite), logout.
@@ -359,11 +359,11 @@ Bila ragu, jangan memaksa: tanyakan dulu ke anggota lain.
 
 ## 6. Memakai Claude Code (opsional)
 
-Proyek ini disiapkan untuk dikerjakan bersama Claude Code. CLAUDE.md dibaca otomatis di setiap sesi.
+Proyek ini disiapkan untuk dikerjakan bersama Claude Code. Claude Code membaca `CLAUDE.md` di folder proyek secara otomatis di setiap sesi. File itu tidak di-commit: isinya adalah [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 1–9, jadi salin bagian tersebut ke `CLAUDE.md` di laptopmu sebelum memakai Claude Code.
 
-- Kerjakan **satu fase per sesi**, memakai prompt yang ada di [PROMPTS.md](../PROMPTS.md).
+- Kerjakan **satu fase per sesi**, memakai prompt di [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 10.
 - Minta Claude **menunjukkan rencana dulu** sebelum menulis kode.
-- **Pahami kode yang dihasilkan.** Dosen akan bertanya, dan setiap anggota harus bisa menjelaskan bagiannya sendiri. Prompt "Jelaskan cara kerja … baris per baris" di PROMPTS.md membantu untuk ini.
+- **Pahami kode yang dihasilkan.** Dosen akan bertanya, dan setiap anggota harus bisa menjelaskan bagiannya sendiri. Prompt "Jelaskan cara kerja … baris per baris" di SPESIFIKASI.md Bagian 10 membantu untuk ini.
 - Konten tes dan materi edukasi **ditulis sendiri**, bukan oleh AI.
 - Isi `data/testset.json` **dicek dan dilabeli sendiri**. Kandidatnya boleh dikumpulkan dengan bantuan alat (Perplexity, alat AI generatif, atau skrip pencarian), asalkan caranya dicatat di `data/verifikasi-testset.md`. AI tidak boleh mengarang entri, dan label tidak boleh ditentukan dengan CekRef.
 

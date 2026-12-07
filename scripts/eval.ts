@@ -1,5 +1,5 @@
 // CLI: npm run eval
-// Evaluates CekRef on data/testset.json (CLAUDE.md section 6) and writes reports/eval-<date>.md.
+// Evaluates CekRef on data/testset.json (docs/SPESIFIKASI.md section 6) and writes reports/eval-<date>.md.
 // Crossref is asked once per entry (answers are cached); every title method x threshold is then scored offline.
 // The script never changes src/config.ts; it only recommends.
 import "dotenv/config";

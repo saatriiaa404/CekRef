@@ -1,6 +1,6 @@
 # Lembar Verifikasi Testset
 
-Bahan untuk `data/testset.json` (CLAUDE.md Bagian 6). Lembar ini juga menjadi **bukti verifikasi manual** untuk laporan, jadi isi kolom bukti dengan jujur.
+Bahan untuk `data/testset.json` (docs/SPESIFIKASI.md Bagian 6). Lembar ini juga menjadi **bukti verifikasi manual** untuk laporan, jadi isi kolom bukti dengan jujur.
 
 ## Asal data
 
@@ -328,7 +328,7 @@ S. L. Rahma and U. Taufiq, "Analisis Tingkat Akurasi Metode Pendeteksian Plagiar
 
 ## Bagian P2: Referensi asli tambahan (calon `real`, mulai P26)
 
-Ditambahkan karena setelah pelabelan testset tidak seimbang (30 `real` vs 57 `problematic`), dan hampir semua `real` di Bagian P punya DOI Crossref. Padahal kasus terpenting yang harus diuji adalah **artikel asli yang tidak ada di Crossref** (CLAUDE.md prinsip 1): CekRef seharusnya memberi "Tidak Ditemukan di Database", bukan menuduhnya palsu. Tanpa entri seperti ini, hasil evaluasi terlihat lebih baik daripada kenyataannya.
+Ditambahkan karena setelah pelabelan testset tidak seimbang (30 `real` vs 57 `problematic`), dan hampir semua `real` di Bagian P punya DOI Crossref. Padahal kasus terpenting yang harus diuji adalah **artikel asli yang tidak ada di Crossref** (docs/SPESIFIKASI.md prinsip 1): CekRef seharusnya memberi "Tidak Ditemukan di Database", bukan menuduhnya palsu. Tanpa entri seperti ini, hasil evaluasi terlihat lebih baik daripada kenyataannya.
 
 Target: sekitar 25 entri, minimal 15 di antaranya **tanpa DOI Crossref**, dari beberapa jurnal informatika/sistem informasi yang berbeda (bukan UGM, bukan jurnal yang sudah dipakai di P01–P25 atau C01–C07), kira-kira separuh APA dan separuh IEEE.
 

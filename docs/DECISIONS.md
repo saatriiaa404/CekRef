@@ -7,7 +7,7 @@ Format: tanggal — keputusan — alasan.
 - **Keputusan:** CekRef dikerjakan oleh satu orang, bukan tim dua orang seperti rencana awal.
 - **Alasan:** Riwayat Git dan dokumentasi harus mencerminkan siapa yang benar-benar mengerjakan. Lingkup MVP tetap; fitur tambahan dikerjakan hanya bila waktu cukup.
 
-## 2026-11-12 — Stack sesuai CLAUDE.md Bagian 3
+## 2026-11-12 — Stack sesuai SPESIFIKASI.md Bagian 3
 
 - **Keputusan:** Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, Prisma + SQLite, Vitest.
 - **Alasan:** Satu bahasa (TypeScript) untuk UI, API, dan engine; SQLite berupa file lokal sehingga demo tidak butuh server database.
@@ -69,12 +69,12 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 ## 2026-11-22 — Fase 2: bentuk data hasil pengecekan (CheckResult)
 
 - **Keputusan:** Tipe bersama di `src/engine/types.ts`: `label` (`match` / `partial` / `not_found`, diterjemahkan ke teks Indonesia lewat `LABEL_TEXT`), `score`, `reasons[]`, `best` (kandidat Crossref terbaik), `fields[]` (perbandingan per field untuk halaman Detail), `lookup` (`doi` / `search` / `none`), dan `fromCache`. Diajukan lewat draft PR #3 untuk di-review Anggota B.
-- **Alasan:** Halaman Cek, Detail, dan Riwayat (Fase 3–4) membutuhkan bentuk yang sama; kode memakai nilai bahasa Inggris, teks yang tampil berbahasa Indonesia (CLAUDE.md Bagian 2 butir 7).
+- **Alasan:** Halaman Cek, Detail, dan Riwayat (Fase 3–4) membutuhkan bentuk yang sama; kode memakai nilai bahasa Inggris, teks yang tampil berbahasa Indonesia (SPESIFIKASI.md Bagian 2 butir 7).
 
-## 2026-11-22 — Fase 2: aturan skor yang diperluas dari CLAUDE.md
+## 2026-11-22 — Fase 2: aturan skor yang diperluas dari SPESIFIKASI.md
 
 - **Keputusan:**
-  - Field yang kosong **di input atau di Crossref** tidak dinilai, dan bobotnya dibagi ulang ke field lain. CLAUDE.md hanya menyebut field kosong di input.
+  - Field yang kosong **di input atau di Crossref** tidak dinilai, dan bobotnya dibagi ulang ke field lain. SPESIFIKASI.md hanya menyebut field kosong di input.
   - Nama belakang penulis dianggap ada di kandidat bila sama setelah normalisasi **atau** salah satunya merupakan bagian kata dari yang lain ("Son" vs Crossref "Ngoc Son").
   - Venue dibandingkan dengan metode yang sama dengan judul (`TITLE_METHOD`).
   - Field dengan kemiripan di bawah `thresholds.fieldMismatch` (0.85) mendapat alasan tersendiri.
@@ -87,7 +87,7 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 
 ## 2026-11-22 — Fase 2: pipeline `check.ts` dan CLI
 
-- **Keputusan:** `src/engine/check.ts` (tambahan di luar daftar file CLAUDE.md) menyatukan splitter → parser → lookup → matcher → classifier. `checkReferences` memberi callback progres untuk UI Fase 3; `checkParsed` dipakai untuk cek ulang setelah koreksi pengguna. Query pencarian disusun dari field hasil parsing (judul, nama penulis, venue, tahun); teks mentah dipakai bila judul tidak terbaca. CLI `npm run check -- file.txt` memakai `tsx`.
+- **Keputusan:** `src/engine/check.ts` (tambahan di luar daftar file SPESIFIKASI.md) menyatukan splitter → parser → lookup → matcher → classifier. `checkReferences` memberi callback progres untuk UI Fase 3; `checkParsed` dipakai untuk cek ulang setelah koreksi pengguna. Query pencarian disusun dari field hasil parsing (judul, nama penulis, venue, tahun); teks mentah dipakai bila judul tidak terbaca. CLI `npm run check -- file.txt` memakai `tsx`.
 - **Alasan:** Fase 3 butuh satu fungsi yang bisa dipanggil halaman Cek. Query dari field membuat hasil koreksi pengguna ikut memengaruhi pencarian.
 
 ## 2026-11-22 — Fase 2: integration test memakai rekaman Crossref asli
@@ -111,7 +111,7 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 ### Data yang disimpan
 
 - **Keputusan:** Tabel `User` hanya menyimpan `email` (dalam huruf kecil) dan `passwordHash` (bcrypt). Tidak ada nama, NIM, foto profil, atau data pribadi lain.
-- **Alasan:** Prinsip minimal data sesuai CLAUDE.md. Email dinormalisasi (huruf kecil, tanpa spasi) sebelum disimpan dan sebelum pengecekan login.
+- **Alasan:** Prinsip minimal data sesuai SPESIFIKASI.md. Email dinormalisasi (huruf kecil, tanpa spasi) sebelum disimpan dan sebelum pengecekan login.
 
 ### Role admin
 
@@ -141,7 +141,7 @@ Menggantikan keputusan "Proyek dikerjakan perorangan" (2026-11-12).
 ### Soal tes — konten ditulis tim, bukan AI
 
 - **Keputusan:** Soal di `content/soal.json` wajib di-review dan disetujui oleh anggota tim sebelum di-commit ke `main`.
-- **Alasan:** CLAUDE.md melarang AI mengarang konten tes secara mandiri. Referensi fixture di `tests/fixtures/` dipakai sebagai bahan acuan, namun keputusan final ada di tangan tim.
+- **Alasan:** SPESIFIKASI.md melarang AI mengarang konten tes secara mandiri. Referensi fixture di `tests/fixtures/` dipakai sebagai bahan acuan, namun keputusan final ada di tangan tim.
 
 ## 2026-12-01 — Integrasi Fase 2 + Fase 4 dan perbaikan hasil review PR #5
 
@@ -154,7 +154,7 @@ Dikerjakan Anggota A karena Anggota B sedang berhalangan.
   - **Tipe riwayat.** `src/lib/history.ts` memakai tipe `CheckResult` langsung dari engine, tidak lagi salinannya.
   - **Lockfile.** `package-lock.json` dibuat ulang saat menggabungkan `main`, sehingga `npm ci` kembali berjalan.
 - **Alasan:** Setelah melihat pembahasan di post-test, pengguna bisa mengulang sampai nilai sempurna, sehingga angka "peningkatan" pre vs post yang dipakai sebagai bukti di laporan tidak lagi valid. Build produksi wajib lulus karena demo memakai build. `npm ci` yang gagal membuat anggota baru atau komputer demo tidak bisa memasang proyek dari nol.
-- **Masih terbuka:** isi `content/soal.json` perlu dikonfirmasi tim. CLAUDE.md mewajibkan soal ditulis tim, dan soal "bermasalah" idealnya diambil dari keluaran ChatGPT sungguhan yang sudah dicek manual. Kunci jawaban saat ini sudah dicek benar: 5 soal "asli" berasal dari fixture terverifikasi, dan 4 DOI soal "bermasalah" memang tidak terdaftar di Crossref.
+- **Masih terbuka:** isi `content/soal.json` perlu dikonfirmasi tim. SPESIFIKASI.md mewajibkan soal ditulis tim, dan soal "bermasalah" idealnya diambil dari keluaran ChatGPT sungguhan yang sudah dicek manual. Kunci jawaban saat ini sudah dicek benar: 5 soal "asli" berasal dari fixture terverifikasi, dan 4 DOI soal "bermasalah" memang tidak terdaftar di Crossref.
 
 ## 2026-12-01 — Fase 3: halaman Cek, Detail, dan koreksi
 
@@ -178,7 +178,7 @@ Dikerjakan Anggota A karena Anggota B sedang berhalangan.
 
 ## 2026-12-01 — Sumber referensi bermasalah diperluas dari ChatGPT ke alat AI generatif lain
 
-Menyesuaikan CLAUDE.md Bagian 6, yang sebelumnya menyebut referensi bermasalah "dari ChatGPT".
+Menyesuaikan SPESIFIKASI.md Bagian 6, yang sebelumnya menyebut referensi bermasalah "dari ChatGPT".
 
 - **Keputusan:** Kandidat referensi bermasalah untuk `data/testset.json` dikumpulkan dari beberapa alat AI generatif (ChatGPT, Gemini, DeepSeek, dan sejenisnya), memakai prompt bergaya mahasiswa, satu chat baru per putaran, dengan pencarian web dan memori dimatikan bila memungkinkan. Setiap putaran (alat, model, status pencarian, hasil) dicatat di `data/verifikasi-testset.md`. Label tetap ditentukan lewat cek manual, bukan dengan CekRef.
 - **Alasan:** ChatGPT tanpa pencarian web menolak memberi referensi dalam 3 dari 3 percobaan (putaran 1, 1b, 1c), termasuk untuk topik umum, dan hanya memberi kata kunci atau template kosong. Gemini memakai pencarian secara otomatis, sehingga hasilnya cenderung asli. DeepSeek dengan pencarian mati memberi 10 sitasi lengkap disertai peringatan bahwa akurasinya tidak dijamin, yaitu kondisi yang dihadapi mahasiswa saat memakai AI tanpa verifikasi. Mengakali penolakan ChatGPT dengan trik tidak dilakukan karena hasilnya tidak lagi mewakili pemakaian nyata.
@@ -187,9 +187,9 @@ Menyesuaikan CLAUDE.md Bagian 6, yang sebelumnya menyebut referensi bermasalah "
 ## 2026-12-07 — Verifikasi kedua lewat Google Scholar dan penambahan referensi asli tanpa DOI Crossref
 
 - **Keputusan:** (1) Label `problematic` C08–C62 tidak hanya bersandar pada doi.org dan Crossref/OpenAlex, tetapi juga dicek manual di Google Scholar; hasil tiap entri dicatat di `data/verifikasi-testset.md`. Garuda tidak bisa diakses saat pengecekan, dan hal itu dicatat di setiap baris. (2) Karena hasil pelabelan awal tidak seimbang (30 `real` vs 57 `problematic`), tim menambah sekitar 25 referensi asli (Bagian P2, mulai P26) dari jurnal SINTA non-UGM, minimal 15 di antaranya tanpa DOI Crossref.
-- **Alasan:** CekRef mencari ke Crossref. Kalau label `problematic` diberikan hanya karena entri tidak ada di Crossref, evaluasi menjadi melingkar dan recall terlihat bagus tanpa benar-benar teruji. Hampir semua referensi `real` awal punya DOI Crossref, sehingga kasus terpenting, yaitu artikel asli yang tidak ada di Crossref (CLAUDE.md prinsip 1), belum teruji. Mengurangi entri `problematic` tidak dipilih karena justru memperkecil data tanpa menutup celah itu.
+- **Alasan:** CekRef mencari ke Crossref. Kalau label `problematic` diberikan hanya karena entri tidak ada di Crossref, evaluasi menjadi melingkar dan recall terlihat bagus tanpa benar-benar teruji. Hampir semua referensi `real` awal punya DOI Crossref, sehingga kasus terpenting, yaitu artikel asli yang tidak ada di Crossref (SPESIFIKASI.md prinsip 1), belum teruji. Mengurangi entri `problematic` tidak dipilih karena justru memperkecil data tanpa menutup celah itu.
 - **Temuan:** Di C46 judul yang dikarang AI ternyata ada, tetapi penulis, tahun, dan jurnalnya berbeda. Ini contoh sitasi bermasalah yang tidak bisa dideteksi hanya dari judul.
-- **Pelaksanaan (2026-12-07):** Perplexity tidak berhasil menemukan artikel yang memenuhi syarat. Kandidat P26–P50 akhirnya dikumpulkan oleh Claude Code: mencari jurnal informatika tanpa DOI di Garuda, membaca metadata dari halaman artikel di situs jurnal (`citation_*`), memilih 25 artikel bergiliran per jurnal (5 jurnal, bukan dipilih satu per satu), lalu memformatnya ke APA/IEEE dengan skrip. Ini bukan mengarang isi testset, karena setiap kandidat menunjuk ke artikel nyata. Labelnya tetap ditentukan tim lewat cek manual, dan langkah pengumpulan dicatat di Bagian P2 lembar verifikasi. CLAUDE.md Bagian 6 disesuaikan: kandidat boleh dikumpulkan dengan bantuan alat asalkan caranya dicatat.
+- **Pelaksanaan (2026-12-07):** Perplexity tidak berhasil menemukan artikel yang memenuhi syarat. Kandidat P26–P50 akhirnya dikumpulkan oleh Claude Code: mencari jurnal informatika tanpa DOI di Garuda, membaca metadata dari halaman artikel di situs jurnal (`citation_*`), memilih 25 artikel bergiliran per jurnal (5 jurnal, bukan dipilih satu per satu), lalu memformatnya ke APA/IEEE dengan skrip. Ini bukan mengarang isi testset, karena setiap kandidat menunjuk ke artikel nyata. Labelnya tetap ditentukan tim lewat cek manual, dan langkah pengumpulan dicatat di Bagian P2 lembar verifikasi. SPESIFIKASI.md Bagian 6 disesuaikan: kandidat boleh dikumpulkan dengan bantuan alat asalkan caranya dicatat.
 - **Catatan:** "Garuda tidak bisa diakses" saat cek Scholar ternyata karena Garuda pindah domain ke `garuda.kemdiktisaintek.go.id`. Tautan di lembar sudah diperbarui.
 
 ## 2026-12-08 — `data/testset.json` dibuat dari lembar verifikasi dengan konverter
@@ -229,6 +229,13 @@ Menyesuaikan CLAUDE.md Bagian 6, yang sebelumnya menyebut referensi bermasalah "
 ## 2026-12-08 — Fase 6: skenario demo dari referensi DeepSeek, bukan ChatGPT
 
 - **Keputusan:** `demo/skenario.txt` berisi 8 referensi: 3 referensi asli dari `tests/fixtures/references.txt` (Schmidhuber, Radianti dkk., Vaswani dkk.) dan 5 referensi bermasalah buatan DeepSeek yang sudah dicek manual tim (C10, C11, C13, C08, C34 dari `data/verifikasi-testset.md`). Jawaban Crossref-nya direkam ke `demo/crossref-cache.json` (`npm run demo:record`) dan dimasukkan ke cache dengan `npm run demo:load`. Test `tests/integration/demo.test.ts` memastikan semua entri terjawab tanpa jaringan dan labelnya: 2 Cocok, 2 Cocok Sebagian, 4 Tidak Ditemukan.
-- **Alasan:** `PROMPTS.md` merencanakan 5 referensi buatan ChatGPT. Pada 8 Des 2026, ChatGPT versi web di peramban (penelusuran web mati) dua kali tidak menghasilkan referensi karangan: sekali menolak karena tidak bisa memverifikasi DOI, sekali hanya mengutip tiga buku asli. Daripada mencari ulang, dipakai referensi DeepSeek yang labelnya sudah terverifikasi. Konsekuensinya, lima entri demo juga ada di set uji. Ini tidak memengaruhi angka evaluasi, karena demo bukan alat ukur, dan dicatat terbuka di `demo/README.md`.
+- **Alasan:** Rencana Fase 6 (SPESIFIKASI.md Bagian 10) menyebut 5 referensi buatan ChatGPT. Pada 8 Des 2026, ChatGPT versi web di peramban (penelusuran web mati) dua kali tidak menghasilkan referensi karangan: sekali menolak karena tidak bisa memverifikasi DOI, sekali hanya mengutip tiga buku asli. Daripada mencari ulang, dipakai referensi DeepSeek yang labelnya sudah terverifikasi. Konsekuensinya, lima entri demo juga ada di set uji. Ini tidak memengaruhi angka evaluasi, karena demo bukan alat ukur, dan dicatat terbuka di `demo/README.md`.
 - **Keterbatasan yang terlihat:** Jaro-Winkler bisa memberi kemiripan sekitar 0.70 untuk judul yang tidak berhubungan, terutama bila awal judulnya sama. Contohnya: buku asli Giarratano & Riley (2005) mendapat Cocok Sebagian 74% karena dicocokkan dengan "Principles of Services Marketing, 4th ed." (2005), dan judul tentang Snort dinilai 75% mirip dengan judul tentang klasifikasi citra burung (C34). Buku-buku itu tidak dimasukkan ke skenario demo. Algoritma tidak diubah di Fase 6, karena perubahannya perlu evaluasi ulang. Ini kandidat perbaikan berikutnya, misalnya memakai Jaccard sebagai pemeriksa kedua untuk judul.
 - **Catatan:** `npm run demo:load` menimpa entri cache yang sama di `dev.db` dengan versi rekaman. Evaluasi dijalankan ulang sesudahnya dan hasilnya tidak berubah (F1 0.797, FP 29, FN 0).
+
+## 2026-12-08 — CLAUDE.md dan PROMPTS.md dilebur ke `docs/SPESIFIKASI.md`
+
+- **Keputusan:** Isi `CLAUDE.md` (spesifikasi, Bagian 1–9) dan `PROMPTS.md` (prompt per fase, sekarang Bagian 10) digabung menjadi satu dokumen publik, [SPESIFIKASI.md](SPESIFIKASI.md). Penomoran bagian dipertahankan, sehingga rujukan lama seperti "Bagian 6" tetap benar. Semua rujukan di dokumen dan komentar kode diarahkan ke dokumen baru. Kedua file asli tidak lagi di-commit (`.gitignore`), tetapi tetap disimpan di laptop pengembang karena `CLAUDE.md` dibaca otomatis oleh Claude Code.
+- **Alasan:** Folder utama repo lebih rapi, dan spesifikasi serta rencana fase cukup dibaca di satu tempat. Penggunaan Claude Code tetap tercatat terbuka di SPESIFIKASI.md Bagian 8 dan 10, PANDUAN-TIM.md, dan dokumen ini. Versi lama kedua file masih ada di riwayat Git hingga commit `6bfedf2`.
+- **Catatan:** Bila spesifikasi berubah, perbarui SPESIFIKASI.md dan salinan lokal `CLAUDE.md` bersama-sama.
+- **Tambahan:** `AGENTS.md` juga tidak lagi di-commit. File itu dibuat dan diperbarui otomatis oleh `next dev` (blok aturan Next.js untuk agen AI), jadi selalu muncul lagi di laptop dan tidak perlu disimpan di repo. Isinya diringkas di SPESIFIKASI.md Bagian 9. Opsi `agentRules: false` di `next.config` tidak dipakai, karena opsi itu justru menghapus blok aturan dari `AGENTS.md` lokal yang dibaca Claude Code.

@@ -149,11 +149,11 @@ data/             Set uji evaluasi (testset.json)
 content/          Materi edukasi dan soal pre/post-test
 demo/             Skenario demo + rekaman Crossref-nya
 reports/          Laporan `npm run eval` (eval-*.md di-commit sebagai bukti)
-docs/             ARCHITECTURE.md, DECISIONS.md, PANDUAN-TIM.md, UI.md
+docs/             SPESIFIKASI.md, ARCHITECTURE.md, DECISIONS.md, PANDUAN-TIM.md, UI.md
 ```
 
 ## Teknologi
 
 Next.js (App Router) + TypeScript, Tailwind CSS, Prisma 7 + SQLite (adapter libSQL), Vitest.
 
-Spesifikasi lengkap ada di [CLAUDE.md](CLAUDE.md), rencana per fase di [PROMPTS.md](PROMPTS.md), dan catatan keputusan di [docs/DECISIONS.md](docs/DECISIONS.md).
+Spesifikasi lengkap dan rencana per fase ada di [docs/SPESIFIKASI.md](docs/SPESIFIKASI.md), dan catatan keputusan di [docs/DECISIONS.md](docs/DECISIONS.md).
