@@ -1,20 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fafafa;
-  --foreground: #18181b;
+/*
+ * CekRef visual identity: a typewriter page (one monospace family), a maroon brand colour, and
+ * result labels drawn as ink stamps. Red and maroon are never used for "Tidak Ditemukan di
+ * Database": that label is neutral grey, because a red mark next to a reference reads as an
+ * accusation (docs/SPESIFIKASI.md section 2).
+ *
+ * Maroon is the brand and action colour only (logo, buttons, links, focus). Reference data,
+ * result labels, and error messages never use it; errors use mustard (docs/UI.md section 1).
+ *
+ * Fonts are system fonts only: next/font/google downloads at build time, which broke
+ * `npm run build` without internet on the demo laptop.
+ */
+@theme {
+  --color-kertas: #f7f7f7; /* page */
+  --color-pita: #e9e9e9; /* full-width band behind the main input */
+  --color-garis: #b4b4b4; /* borders and rules */
+  --color-tinta: #000000; /* headings and strong text */
+  --color-teks: #262626; /* body text */
+  --color-abu: #646464; /* secondary text and the "Tidak Ditemukan" label; 4.7:1 on pita */
+  --color-marun: #8a1212; /* brand, primary action, focus */
+  --color-marun-tua: #6c0d0d;
+  --color-mustard: #d9a520; /* current page, selection, "Cocok Sebagian" stamp border */
+  --color-mustard-tua: #7a580c; /* "Cocok Sebagian" text */
+  --color-hijau: #2d6a4f; /* "Cocok" */
+
+  --font-sans: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --font-mono: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
 }
 
-/* System font stacks: no font is downloaded, so the app builds and runs offline. */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", Menlo, monospace;
+@layer base {
+  /* Courier New is light; a slightly larger root size keeps small text readable. */
+  html {
+    font-size: 106.25%;
+  }
+
+  body {
+    background: var(--color-kertas);
+    color: var(--color-teks);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marun);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-mustard);
+    color: #000;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer components {
+  .judul {
+    @apply text-3xl font-bold leading-tight tracking-tight text-tinta sm:text-4xl;
+  }
+
+  .subjudul {
+    @apply text-xl font-bold text-tinta;
+  }
+
+  /* Primary action: a solid maroon block. */
+  .btn-utama {
+    @apply inline-flex items-center justify-center rounded-md bg-marun px-5 py-2 font-bold text-white hover:bg-marun-tua disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-marun;
+  }
+
+  /* Secondary action: an outlined pill. */
+  .btn-garis {
+    @apply inline-flex items-center justify-center rounded-full border-[1.5px] border-tinta bg-transparent px-4 py-1.5 font-bold text-tinta hover:bg-pita;
+  }
+
+  .tautan {
+    @apply font-bold text-marun underline hover:text-marun-tua;
+  }
+
+  .isian {
+    @apply mt-1 block w-full rounded border-[1.5px] border-garis bg-white px-3 py-2 text-tinta placeholder:text-abu focus:border-tinta;
+  }
+
+  /* A sheet of paper: white, one border, no shadow. */
+  .lembar {
+    @apply rounded border-[1.5px] border-garis bg-white;
+  }
+
+  .catatan {
+    @apply border-[1.5px] border-dashed border-abu p-4 text-sm leading-relaxed;
+  }
+
+  .galat {
+    @apply border-[1.5px] border-l-[6px] border-mustard bg-white px-4 py-3 text-sm text-tinta;
+  }
+
+  /* Result label as an ink stamp. Colour comes from cap-cocok / cap-sebagian / cap-tidak. */
+  .cap {
+    @apply inline-block rounded-md px-3 pt-1 pb-1.5 text-center font-bold leading-tight;
+    border: 3px double currentColor;
+    transform: rotate(-2deg);
+  }
+
+  .cap-cocok {
+    @apply text-hijau;
+  }
+
+  .cap-sebagian {
+    @apply border-mustard text-mustard-tua;
+  }
+
+  .cap-tidak {
+    @apply text-abu;
+    transform: rotate(1.5deg);
+  }
+
+  /* The one orchestrated motion: stamps land when results appear. */
+  .cap-tera {
+    animation: tera 260ms ease-out both;
+  }
+}
+
+@keyframes tera {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-tera {
+    animation: none;
+  }
 }

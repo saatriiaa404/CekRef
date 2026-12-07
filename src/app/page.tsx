@@ -11,18 +11,17 @@ async function CekContent() {
 
   if (!(await hasCompletedPreTest(db, user.id))) {
     return (
-      <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
-        <h2 className="text-lg font-semibold text-zinc-900">Kerjakan pre-test dulu</h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-          Sebelum memakai CekRef, kerjakan pre-test singkat (10 soal). Skornya dibandingkan dengan
-          post-test untuk melihat perkembangan kemampuanmu memeriksa referensi.
-        </p>
-        <Link
-          href="/tes/pre"
-          className="mt-5 inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"
-        >
-          Mulai Pre-test
-        </Link>
+      <section className="mx-auto max-w-5xl px-4">
+        <div className="lembar max-w-2xl p-6">
+          <h2 className="subjudul">Kerjakan pre-test dulu</h2>
+          <p className="mt-2 leading-relaxed">
+            Sebelum memakai CekRef, kerjakan pre-test singkat (10 soal). Skornya dibandingkan dengan
+            post-test untuk melihat perkembangan kemampuanmu memeriksa referensi.
+          </p>
+          <Link href="/tes/pre" className="btn-utama mt-5">
+            Mulai Pre-test
+          </Link>
+        </div>
       </section>
     );
   }
@@ -32,15 +31,21 @@ async function CekContent() {
 
 export default function CekPage() {
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-10">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold text-zinc-900 sm:text-3xl">Periksa Daftar Pustaka</h1>
-        <p className="text-sm leading-relaxed text-zinc-600 sm:text-base">
+    <main className="pb-16">
+      <header className="mx-auto max-w-5xl px-4 pt-8 pb-6 sm:pt-12">
+        <h1 className="text-6xl leading-none font-bold tracking-tight text-marun sm:text-8xl">
+          <span aria-hidden="true">
+            cekref
+            <sup className="relative -top-1 ml-1 align-top text-2xl text-mustard sm:-top-2 sm:text-3xl">[1]</sup>
+          </span>
+          <span className="sr-only">CekRef: periksa daftar pustaka</span>
+        </h1>
+        <p className="mt-5 max-w-[68ch] leading-relaxed">
           Tempel daftar pustaka (APA 7 atau IEEE). Pisahkan tiap referensi dengan baris baru, baris
           kosong, atau nomor [1] / 1.
         </p>
       </header>
-      <Suspense fallback={<p className="text-sm text-zinc-500">Memuat...</p>}>
+      <Suspense fallback={<p className="mx-auto max-w-5xl px-4 text-sm text-abu">Memuat...</p>}>
         <CekContent />
       </Suspense>
     </main>

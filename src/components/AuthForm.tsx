@@ -11,34 +11,31 @@ interface AuthFormProps {
 
 const INITIAL_STATE: AuthFormState = {};
 
-/** Shared client form for /masuk and /daftar with yellow/amber error styling. */
+/** Shared client form for /masuk and /daftar. */
 export function AuthForm({ mode, action }: AuthFormProps) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
   const isRegister = mode === "register";
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
-      <h1 className="text-2xl font-semibold text-zinc-900">
-        {isRegister ? "Daftar Akun" : "Masuk ke CekRef"}
+    <div className="lembar mx-auto w-full max-w-md p-6 sm:p-8">
+      <h1 className="judul">
+        {isRegister ? "Daftar akun" : "Masuk ke CekRef"}
       </h1>
-      <p className="mt-1 text-sm text-zinc-600">
+      <p className="mt-2 leading-relaxed">
         {isRegister
           ? "Cukup gunakan email dan password. Kami tidak menyimpan nama lengkap atau NIM."
           : "Masuk untuk mengerjakan pre-test, post-test, dan melihat riwayat pengecekan."}
       </p>
 
       {state.error && (
-        <div
-          role="alert"
-          className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900"
-        >
+        <div role="alert" className="galat mt-4">
           {state.error}
         </div>
       )}
 
-      <form action={formAction} className="mt-5 space-y-4">
+      <form action={formAction} className="mt-6 space-y-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="email" className="block font-bold text-tinta">
             Email
           </label>
           <input
@@ -48,12 +45,12 @@ export function AuthForm({ mode, action }: AuthFormProps) {
             required
             autoComplete="email"
             placeholder="nama@contoh.ac.id"
-            className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
+            className="isian"
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-zinc-800">
+          <label htmlFor="password" className="block font-bold text-tinta">
             Password
           </label>
           <input
@@ -63,17 +60,17 @@ export function AuthForm({ mode, action }: AuthFormProps) {
             required
             minLength={8}
             autoComplete={isRegister ? "new-password" : "current-password"}
-            className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
+            className="isian"
           />
           {isRegister && (
-            <p className="mt-1 text-xs text-zinc-500">Minimal 8 karakter.</p>
+            <p className="mt-1 text-sm text-abu">Minimal 8 karakter.</p>
           )}
         </div>
 
         {isRegister && (
           <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-zinc-800">
-              Ulangi Password
+            <label htmlFor="confirmPassword" className="block font-bold text-tinta">
+              Ulangi password
             </label>
             <input
               id="confirmPassword"
@@ -82,7 +79,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
               required
               minLength={8}
               autoComplete="new-password"
-              className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
+              className="isian"
             />
           </div>
         )}
@@ -90,7 +87,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-utama w-full py-2.5"
         >
           {pending
             ? isRegister
@@ -102,18 +99,18 @@ export function AuthForm({ mode, action }: AuthFormProps) {
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-zinc-600">
+      <p className="mt-6 text-center">
         {isRegister ? (
           <>
             Sudah punya akun?{" "}
-            <Link href="/masuk" className="font-medium text-zinc-900 underline">
+            <Link href="/masuk" className="tautan">
               Masuk
             </Link>
           </>
         ) : (
           <>
             Belum punya akun?{" "}
-            <Link href="/daftar" className="font-medium text-zinc-900 underline">
+            <Link href="/daftar" className="tautan">
               Daftar
             </Link>
           </>

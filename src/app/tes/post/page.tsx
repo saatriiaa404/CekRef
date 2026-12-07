@@ -40,16 +40,13 @@ async function PostTestContent() {
 
   if (!preScore) {
     return (
-      <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-semibold text-zinc-900">Post-test</h1>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+      <section className="lembar p-6">
+        <h1 className="judul">Post-test</h1>
+        <p className="mt-3 leading-relaxed">
           Kerjakan pre-test terlebih dahulu. Skor pre-test dan post-test dibandingkan untuk melihat
           perkembangan pemahamanmu.
         </p>
-        <Link
-          href="/tes/pre"
-          className="mt-5 inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"
-        >
+        <Link href="/tes/pre" className="btn-utama mt-5">
           Kerjakan Pre-test
         </Link>
       </section>
@@ -64,94 +61,77 @@ async function PostTestContent() {
   const diff = preScore ? post.score - preScore.score : null;
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-semibold text-zinc-900">Hasil Post-test</h1>
-        <p className="mt-2 text-lg font-medium text-zinc-900">
+    <div className="space-y-10">
+      <section className="lembar p-6">
+        <h1 className="judul">Hasil post-test</h1>
+        <p className="mt-4 text-2xl font-bold text-tinta">
           Skor kamu: {post.score} / {post.total}
         </p>
 
         {preScore && diff !== null && (
-          <div className="mt-4 grid gap-3 rounded-lg bg-zinc-50 p-4 text-sm sm:grid-cols-3">
-            <div>
-              <p className="text-zinc-500">Pre-test</p>
-              <p className="font-semibold text-zinc-900">
+          <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-dotted border-garis pt-4">
+            <div className="flex flex-col-reverse">
+              <dt className="text-sm text-abu">Pre-test</dt>
+              <dd className="text-2xl font-bold text-tinta">
                 {preScore.score} / {preScore.total}
-              </p>
+              </dd>
             </div>
-            <div>
-              <p className="text-zinc-500">Post-test</p>
-              <p className="font-semibold text-zinc-900">
+            <div className="flex flex-col-reverse">
+              <dt className="text-sm text-abu">Post-test</dt>
+              <dd className="text-2xl font-bold text-tinta">
                 {post.score} / {post.total}
-              </p>
+              </dd>
             </div>
-            <div>
-              <p className="text-zinc-500">Perubahan</p>
-              <p className="font-semibold text-zinc-900">
+            <div className="flex flex-col-reverse">
+              <dt className="text-sm text-abu">Perubahan</dt>
+              <dd className="text-2xl font-bold text-tinta">
                 {diff > 0 ? `+${diff}` : diff}
-              </p>
+              </dd>
             </div>
-          </div>
+          </dl>
         )}
 
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link
-            href="/edukasi"
-            className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
-          >
+          <Link href="/edukasi" className="btn-garis">
             Kembali ke Edukasi
           </Link>
         </div>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-zinc-900">Pembahasan Setiap Soal</h2>
+      <section className="space-y-4">
+        <h2 className="subjudul">Pembahasan setiap soal</h2>
+        <ol className="border-t-2 border-tinta">
         {questions.map((question, index) => {
           const chosen = userAnswers[question.id];
           const isCorrect = chosen === question.answer;
           return (
-            <article
-              key={question.id}
-              className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                  Soal {index + 1}
-                </span>
-                <span
-                  className={
-                    isCorrect
-                      ? "rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800"
-                      : "rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900"
-                  }
-                >
+            <li key={question.id} className="border-b border-dotted border-garis py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-bold text-tinta">Soal {index + 1}</h3>
+                <span className={isCorrect ? "font-bold text-hijau" : "font-bold text-mustard-tua"}>
                   {isCorrect ? "Jawaban tepat" : "Perlu diperhatikan"}
                 </span>
               </div>
 
-              <p className="mt-2 rounded-lg bg-zinc-50 p-3 text-sm text-zinc-800">
+              <p className="lembar mt-3 p-3.5 text-[0.9375rem] leading-relaxed text-tinta">
                 {question.reference}
               </p>
 
-              <div className="mt-3 flex flex-wrap gap-4 text-xs text-zinc-600">
+              <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem]">
                 <span>
                   Jawabanmu:{" "}
-                  <strong className="text-zinc-900">
-                    {chosen ? ANSWER_LABEL[chosen] : "Tidak ada"}
-                  </strong>
+                  <strong className="text-tinta">{chosen ? ANSWER_LABEL[chosen] : "Tidak ada"}</strong>
                 </span>
                 <span>
-                  Kunci:{" "}
-                  <strong className="text-zinc-900">{ANSWER_LABEL[question.answer]}</strong>
+                  Kunci: <strong className="text-tinta">{ANSWER_LABEL[question.answer]}</strong>
                 </span>
-              </div>
-
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                {question.explanation}
               </p>
-            </article>
+
+              <p className="mt-2 leading-relaxed">{question.explanation}</p>
+            </li>
           );
         })}
+        </ol>
       </section>
     </div>
   );
@@ -160,7 +140,7 @@ async function PostTestContent() {
 export default function PostTestPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <Suspense fallback={<p className="text-sm text-zinc-500">Memuat soal post-test...</p>}>
+      <Suspense fallback={<p className="text-sm text-abu">Memuat soal post-test...</p>}>
         <PostTestContent />
       </Suspense>
     </main>
