@@ -1,0 +1,15 @@
+J. Schmidhuber, “Deep learning in neural networks: An overview,” Neural Networks, vol. 61, pp. 85–117, Jan. 2015, doi: 10.1016/j.neunet.2014.09.003.
+
+Radianti, J., Majchrzak, T. A., Fromm, J., & Wohlgenannt, I. (2020). A systematic review of immersive virtual reality applications for higher education: Design elements, lessons learned, and research agenda. Computers & Education, 147, Article 103778. https://doi.org/10.1016/j.compedu.2019.103778
+
+A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” arXiv preprint arXiv:1706.03762, 2017. [Online]. Available: https://arxiv.org/abs/1706.03762
+
+Prasetyo, A., & Rahayu, S. (2023). Sistem pakar identifikasi hama dan penyakit tanaman padi dengan forward chaining. Jurnal Media Informatika Budidarma, 7(2), 634–641. https://doi.org/10.30865/mib.v7i2.5891
+
+Nugroho, B. S., & Lestari, R. (2022). Kombinasi forward chaining dan certainty factor untuk diagnosis penyakit tanaman padi. Jurnal Informatika: Jurnal Pengembangan IT, 7(1), 45–52. https://doi.org/10.30591/jpit.v7i1.3789
+
+A. Firmansyah and T. Sutikno, "Sistem pakar diagnosis penyakit tanaman padi menggunakan forward chaining dan certainty factor berbasis android," Jurnal Edukasi dan Penelitian Informatika, vol. 7, no. 2, pp. 201–208, 2021, doi: 10.26418/jp.v7i2.47891.
+
+Sari, D. P., & Wibowo, A. (2022). Sistem pakar diagnosa penyakit tanaman padi menggunakan metode forward chaining berbasis web. Jurnal Teknologi Informasi dan Ilmu Komputer, 9(3), 521–528. https://doi.org/10.25126/jtiik.202293521
+
+Saputra, R. D., & Kurniawan, A. (2021). Analisis kinerja Snort sebagai IDS dalam mendeteksi serangan SYN flood pada jaringan Universitas. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 5(4), 712–719. https://doi.org/10.29207/resti.v5i4.3210
