@@ -15,7 +15,9 @@
     "seed:admin": "tsx scripts/seed-admin.ts",
     "postinstall": "prisma generate",
     "check": "tsx scripts/check.ts",
-    "crossref:record": "tsx scripts/record-crossref-fixtures.ts",
+    "crossref:record": "tsx scripts/record-crossref.ts tests/fixtures/references.txt tests/fixtures/crossref/cache.json",
+    "demo:record": "tsx scripts/record-crossref.ts demo/skenario.txt demo/crossref-cache.json",
+    "demo:load": "tsx scripts/demo-load.ts",
     "testset:build": "tsx scripts/build-testset.ts",
     "eval": "tsx scripts/eval.ts"
   },
