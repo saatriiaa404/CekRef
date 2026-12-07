@@ -16,8 +16,8 @@ export const config = {
   thresholds: {
     /** score >= match -> "match" (Cocok) */
     match: 0.85,
-    /** partial <= score < match -> "partial" (Cocok Sebagian) */
-    partial: 0.6,
+    /** partial <= score < match -> "partial" (Cocok Sebagian). Raised from 0.60 after Phase 5 (docs/DECISIONS.md). */
+    partial: 0.7,
     /** DOI found but title similarity below this -> "DOI mengarah ke artikel lain" */
     doiTitleMismatch: 0.6,
     /** A compared field below this similarity gets its own explanation in reasons[]. */

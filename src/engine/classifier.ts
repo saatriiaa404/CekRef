@@ -25,7 +25,13 @@ export interface Classification {
   reasons: string[];
 }
 
-type Thresholds = typeof config.thresholds;
+/** Same keys as config.thresholds, widened so evaluation can try other values. */
+export interface Thresholds {
+  match: number;
+  partial: number;
+  doiTitleMismatch: number;
+  fieldMismatch: number;
+}
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 

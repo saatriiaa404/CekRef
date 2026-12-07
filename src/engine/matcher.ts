@@ -118,7 +118,11 @@ export function scoreCandidate(
   return { candidate, score: totalWeight === 0 ? 0 : weighted / totalWeight, fields, missingAuthors };
 }
 
-/** Highest-scoring candidate, or null when the list is empty. */
+/**
+ * Highest-scoring candidate, or null when there is none.
+ * When the input has a title, Crossref records without one (e.g. a whole journal issue) are skipped:
+ * scoring them on year and venue alone could reach 100% without confirming any article.
+ */
 export function pickBest(
   parsed: ParsedReference,
   candidates: Candidate[],
@@ -126,6 +130,7 @@ export function pickBest(
 ): ScoredCandidate | null {
   let best: ScoredCandidate | null = null;
   for (const candidate of candidates) {
+    if (!isBlank(parsed.title) && isBlank(candidate.title)) continue;
     const scored = scoreCandidate(parsed, candidate, options);
     if (best === null || scored.score > best.score) best = scored;
   }

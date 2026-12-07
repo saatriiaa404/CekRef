@@ -41,9 +41,10 @@ describe("classify by score", () => {
   it.each([
     [0.85, "match"],
     [0.95, "match"],
-    [0.6, "partial"],
+    [0.7, "partial"],
     [0.84, "partial"],
-    [0.59, "not_found"],
+    [0.69, "not_found"],
+    [0.6, "not_found"],
   ] as const)("score %f -> %s", (score, label) => {
     expect(classify(scored(score), search).label).toBe(label);
   });

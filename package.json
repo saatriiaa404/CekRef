@@ -16,7 +16,8 @@
     "postinstall": "prisma generate",
     "check": "tsx scripts/check.ts",
     "crossref:record": "tsx scripts/record-crossref-fixtures.ts",
-    "testset:build": "tsx scripts/build-testset.ts"
+    "testset:build": "tsx scripts/build-testset.ts",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "@prisma/adapter-libsql": "7.10.1",

@@ -1,7 +1,7 @@
 // Ties the engine together: split -> parse -> Crossref lookup -> match -> classify.
 // Used by the CLI now and by the Cek page (Phase 3) later.
 import type { CrossrefClient, LookupOutcome } from "../lib/crossref";
-import { classify, type ClassifyContext } from "./classifier";
+import { classify, type ClassifyContext, type Thresholds } from "./classifier";
 import { pickBest, type MatchOptions } from "./matcher";
 import { parseReference } from "./parser";
 import { splitEntries } from "./splitter";
@@ -25,13 +25,14 @@ export function buildSearchQuery(parsed: ParsedReference): string {
     .join(" ");
 }
 
-interface LookupResult {
+export interface LookupResult {
   candidates: Candidate[];
   context: ClassifyContext;
   fromCache: boolean;
 }
 
-async function findCandidates(parsed: ParsedReference, crossref: CrossrefClient): Promise<LookupResult> {
+/** Crossref step only: DOI lookup first, bibliographic search as fallback. */
+export async function lookupCandidates(parsed: ParsedReference, crossref: CrossrefClient): Promise<LookupResult> {
   const outcomes: LookupOutcome[] = [];
   const done = (candidates: Candidate[], lookup: LookupKind, extra: Partial<ClassifyContext> = {}): LookupResult => ({
     candidates,
@@ -54,11 +55,18 @@ async function findCandidates(parsed: ParsedReference, crossref: CrossrefClient)
   return done(bySearch.kind === "ok" ? bySearch.candidates : [], "search", { doiNotFound });
 }
 
-/** Check one already-parsed reference (also used to re-check after the user corrects fields). */
-export async function checkParsed(parsed: ParsedReference, deps: CheckDeps): Promise<CheckResult> {
-  const { candidates, context, fromCache } = await findCandidates(parsed, deps.crossref);
-  const scored = pickBest(parsed, candidates, deps.matchOptions);
-  const { label, score, reasons } = classify(scored, context);
+/**
+ * Offline step: score the candidates of a finished lookup and label the result.
+ * Split from the lookup so evaluation can try several settings without asking Crossref again.
+ */
+export function judgeLookup(
+  parsed: ParsedReference,
+  { candidates, context, fromCache }: LookupResult,
+  matchOptions?: Partial<MatchOptions>,
+  thresholds?: Thresholds,
+): CheckResult {
+  const scored = pickBest(parsed, candidates, matchOptions);
+  const { label, score, reasons } = classify(scored, context, thresholds);
   return {
     parsed,
     label,
@@ -69,6 +77,11 @@ export async function checkParsed(parsed: ParsedReference, deps: CheckDeps): Pro
     lookup: context.lookup,
     fromCache,
   };
+}
+
+/** Check one already-parsed reference (also used to re-check after the user corrects fields). */
+export async function checkParsed(parsed: ParsedReference, deps: CheckDeps): Promise<CheckResult> {
+  return judgeLookup(parsed, await lookupCandidates(parsed, deps.crossref), deps.matchOptions);
 }
 
 /** Check a pasted reference list. Results keep the input order. */

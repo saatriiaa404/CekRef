@@ -53,11 +53,12 @@ describe.each(["jw", "jaccard"] as const)("pipeline on the real fixtures (%s)", 
 
 describe("search-based entries: observed baseline for Phase 5 evaluation", () => {
   // Real Crossref behaviour recorded 2026-11-22. Crossref returns a *different* article for
-  // entries 5 (JES, not indexed) and 12 (WHO page): Jaro-Winkler's prefix bonus rates those as
-  // "partial", Jaccard rejects them. Entry 11 (NeurIPS) is not in Crossref; entry 14 (arXiv)
+  // entries 5 (JES, not indexed) and 12 (WHO page): Jaro-Winkler's prefix bonus rates entry 5 as
+  // "partial"; entry 12 was "partial" too until the partial threshold rose to 0.70 (Phase 5).
+  // Jaccard rejects both. Entry 11 (NeurIPS) is not in Crossref; entry 14 (arXiv)
   // matches by title but Crossref lists a 2025 record.
   const expected: Record<TitleMethod, Record<number, MatchLabel>> = {
-    jw: { 5: "partial", 11: "not_found", 12: "partial", 14: "partial" },
+    jw: { 5: "partial", 11: "not_found", 12: "not_found", 14: "partial" },
     jaccard: { 5: "not_found", 11: "not_found", 12: "not_found", 14: "partial" },
   };
 

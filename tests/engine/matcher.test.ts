@@ -126,4 +126,17 @@ describe("pickBest", () => {
     expect(best?.candidate.doi).toBe("10.1016/j.compedu.2019.103778");
     expect(best?.score).toBeCloseTo(1, 5);
   });
+
+  it("skips records without a title, such as a journal issue that only matches year and venue", () => {
+    // Found by the Phase 5 evaluation: an issue DOI with no title or authors scored 100% on year + venue.
+    const issue = candidate({ doi: "10.15294/jg.v18i2", title: null, authors: [] });
+    const unrelated = candidate({ doi: "10.1/other", title: "Deep learning in neural networks: An overview" });
+    expect(pickBest(parsed(), [issue])).toBeNull();
+    expect(pickBest(parsed(), [issue, unrelated])?.candidate.doi).toBe("10.1/other");
+  });
+
+  it("still uses untitled records when the input has no title either", () => {
+    const issue = candidate({ title: null });
+    expect(pickBest(parsed({ title: null }), [issue])?.candidate).toBe(issue);
+  });
 });
