@@ -213,3 +213,15 @@ Menyesuaikan CLAUDE.md Bagian 6, yang sebelumnya menyebut referensi bermasalah "
 - **Alasan:** Dengan 0.60, 19 referensi asli dan 32 referensi bermasalah tampil sebagai Cocok Sebagian. Kebanyakan karena CekRef menemukan artikel **lain** yang judulnya agak mirip, sehingga pengguna bisa mengira referensinya hampir benar. Dengan 0.70, angkanya turun menjadi 2 dan 12, dan sisanya tampil sebagai Tidak Ditemukan di Database. Label Cocok Sebagian jadi lebih jujur: biasanya artinya memang artikel yang sama dengan detail yang berbeda.
 - **Dampak:** Precision, recall, dan F1 tidak berubah (F1 0.797, FP 29, FN 0), karena kedua label sama-sama dihitung "ditandai". Laporan `reports/eval-2026-12-08.md` dijalankan ulang dari cache dengan config baru. Test integrasi ikut disesuaikan: entri 12 (halaman WHO yang dicocokkan Crossref ke artikel lain) sekarang Tidak Ditemukan, bukan Cocok Sebagian.
 - **Catatan:** Ambang 0.75 menurunkan angka problematic → Cocok Sebagian lebih jauh (12 → 3), tetapi dipilih 0.70 sebagai langkah yang lebih hati-hati karena ambang ini juga dipilih dari data uji yang sama.
+
+## 2026-12-08 — Fase 6: review bug, crash, dan keamanan
+
+- **Cara review:** Kode server (API cek, server action, auth, sesi, riwayat) dibaca, lalu engine dicoba dengan 13 input aneh: kosong, spasi saja, emoji, teks Arab, karakter null, satu kata 19.000 karakter, 2.000 penulis, 10.000 tanda kurung, dan DOI rusak. Tidak ada yang membuat crash, dan input 10 MB ditolak validasi dalam 12 ms. Temuan dilaporkan dulu ke tim, lalu Adie memilih yang diperbaiki.
+- **Diperbaiki:**
+  1. Font Google (`next/font/google`) diganti font sistem, karena `npm run build` gagal tanpa internet. Ini penting untuk laptop demo.
+  2. `POST /api/check` sekarang menolak body di atas sekitar 120 KB (HTTP 413) sebelum isinya dibaca ke memori. Sebelumnya seluruh body dibaca dulu, baru divalidasi.
+  3. Jenis tes (`pre` / `post`) dari browser sekarang dicek di server, sehingga skor dengan jenis sembarang tidak bisa disimpan.
+  4. Argumen "Cek ulang" dari browser (id riwayat, nomor entri, isi form) divalidasi, sehingga kiriman rusak mendapat pesan yang rapi, bukan error server.
+  5. Login dengan email yang tidak terdaftar tetap menjalankan bcrypt, sehingga waktu respons tidak membocorkan email mana yang terdaftar.
+- **Dicatat sebagai keterbatasan (tidak diperbaiki):** tidak ada batas percobaan login (brute force); 5 kerentanan `npm audit` di alat pengembangan (Prisma CLI, cross-spawn, ws), bukan di jalur permintaan web; dan baris berisi nomor saja (`1.` lalu `2.`) dianggap entri dan tetap ditanyakan ke Crossref. Semuanya di luar lingkup MVP atau berisiko kecil untuk aplikasi kelas.
+- **Verifikasi:** unit test untuk setiap perbaikan, lalu uji di browser dengan akun uji sementara (dihapus lagi dari `dev.db`): body 500 KB ditolak dengan 413, JSON rusak dengan 400, pengecekan normal dan cek ulang tetap berjalan, dan log server bersih.
