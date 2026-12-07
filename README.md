@@ -4,7 +4,7 @@ Sistem verifikasi keaslian daftar pustaka berbasis pencocokan metadata untuk lit
 
 Mahasiswa menempelkan daftar pustaka (APA 7 / IEEE), lalu CekRef memecah tiap entri, mencocokkannya ke Crossref, dan memberi status **Cocok**, **Cocok Sebagian**, atau **Tidak Ditemukan di Database**.
 
-> Status proyek: **Fase 0–4 selesai**: halaman Cek dengan progres, detail, koreksi dan cek ulang; engine + Crossref + cache + `DEMO_MODE` (juga lewat `npm run check`); login, edukasi, pre/post-test, riwayat, dan halaman admin. Berikutnya: evaluasi (Fase 5) dan persiapan demo (Fase 6).
+> Status proyek: **Fase 0–5 selesai**: halaman Cek dengan progres, detail, koreksi dan cek ulang; engine + Crossref + cache + `DEMO_MODE` (juga lewat `npm run check`); login, edukasi, pre/post-test, riwayat, dan halaman admin; evaluasi pada 111 referensi yang dicek manual (`npm run eval`, laporan di `reports/`). Berikutnya: persiapan demo (Fase 6).
 >
 > Anggota tim baru: mulai dari [docs/PANDUAN-TIM.md](docs/PANDUAN-TIM.md).
 
@@ -71,6 +71,8 @@ Hasilnya label (Cocok / Cocok Sebagian / Tidak Ditemukan di Database), skor, dan
 | `npm run check -- <file.txt>` | Periksa daftar pustaka dari terminal |
 | `npm run crossref:record` | Rekam ulang respons Crossref untuk fixture test (perlu internet) |
 | `npm run seed:admin` | Buat/perbarui akun admin dari `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` |
+| `npm run testset:build` | Buat ulang `data/testset.json` dari lembar `data/verifikasi-testset.md` |
+| `npm run eval` | Evaluasi pada `data/testset.json` (precision, recall, F1, kedua metode judul) ke `reports/eval-<tanggal>.md`; run pertama perlu internet |
 
 ## Variabel lingkungan
 
@@ -91,7 +93,7 @@ src/
   config.ts       Bobot, ambang, dan TITLE_METHOD
   generated/      Prisma Client hasil generate (tidak di-commit)
 prisma/           schema.prisma dan migrasi
-scripts/          CLI npm run check dan perekam fixture Crossref
+scripts/          CLI: npm run check, eval, testset:build, perekam fixture Crossref
 tests/
   engine/, lib/   Unit test
   integration/    Test end-to-end (offline, memakai rekaman Crossref)
@@ -99,7 +101,7 @@ tests/
 data/             Set uji evaluasi (testset.json)
 content/          Materi edukasi dan soal pre/post-test
 demo/             Skenario demo
-reports/          Hasil `npm run eval` (tidak di-commit)
+reports/          Laporan `npm run eval` (eval-*.md di-commit sebagai bukti)
 docs/             DECISIONS.md dan dokumentasi arsitektur
 ```
 
