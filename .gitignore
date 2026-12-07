@@ -52,3 +52,7 @@ next-env.d.ts
 !/reports/.gitkeep
 # evaluation reports from npm run eval are kept as evidence for the course report
 !/reports/eval-*.md
+
+# local Claude Code files; their public content lives in docs/SPESIFIKASI.md
+/CLAUDE.md
+/PROMPTS.md

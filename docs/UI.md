@@ -2,7 +2,7 @@
 
 Untuk Anggota B (Fase 3 dan Fase 4). Dokumen ini menjelaskan **halaman apa saja yang dibuat, isinya, keadaan khusus yang harus ditangani, dan dari mana datanya diambil**.
 
-- Lingkup fitur mengikuti [CLAUDE.md](../CLAUDE.md) Bagian 5. Jangan menambah halaman atau fitur di luar dokumen ini tanpa diskusi.
+- Lingkup fitur mengikuti [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 5. Jangan menambah halaman atau fitur di luar dokumen ini tanpa diskusi.
 - Tugas, aturan, dan kriteria selesai ada di [FASE-3-4.md](FASE-3-4.md).
 - Hal yang belum diputuskan ditandai **(sepakati)**. Hasil kesepakatannya dicatat di [DECISIONS.md](DECISIONS.md).
 - Gambar kerangka di bawah hanya **gambaran susunan**, bukan desain final. Rizqi bebas menentukan detail visualnya selama prinsip di bagian 1 dipenuhi.
@@ -13,11 +13,11 @@ Untuk Anggota B (Fase 3 dan Fase 4). Dokumen ini menjelaskan **halaman apa saja 
 
 | Aturan | Alasannya |
 |---|---|
-| Semua teks antarmuka berbahasa Indonesia | Aturan CLAUDE.md Bagian 2 |
+| Semua teks antarmuka berbahasa Indonesia | Aturan SPESIFIKASI.md Bagian 2 |
 | Label: 🟢 **Cocok**, 🟡 **Cocok Sebagian**, ⚪ **Tidak Ditemukan di Database** | Merah tidak dipakai sama sekali, karena "tidak ditemukan" bukan berarti palsu |
 | Teks label **selalu ditulis**, tidak hanya warna | Tetap terbaca oleh pengguna buta warna |
 | Pesan error memakai warna kuning/abu, bukan merah | Konsisten dengan prinsip "tidak menuduh" |
-| Tidak pernah menulis kata "palsu" | Aturan CLAUDE.md Bagian 2 butir 1 |
+| Tidak pernah menulis kata "palsu" | Aturan SPESIFIKASI.md Bagian 2 butir 1 |
 | Bisa dipakai di layar HP | Tabel berubah menjadi kartu di layar sempit |
 | Sederhana dan bersih | Ini aplikasi edukasi, bukan dashboard rumit |
 

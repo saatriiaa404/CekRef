@@ -10,7 +10,7 @@ export interface Weights {
 }
 
 export const config = {
-  /** Field weights for the match score (CLAUDE.md section 4). */
+  /** Field weights for the match score (docs/SPESIFIKASI.md section 4). */
   weights: { title: 0.5, authors: 0.25, year: 0.15, venue: 0.1 } satisfies Weights,
 
   thresholds: {

@@ -2,7 +2,7 @@
 
 Untuk Anggota B. Dokumen ini menjelaskan **apa yang dibuat, aturan yang wajib diikuti, cara memecahnya menjadi Pull Request, dan kapan fase dianggap selesai**.
 
-Sumber aturan: [CLAUDE.md](../CLAUDE.md) Bagian 5 dan 7, serta [PROMPTS.md](../PROMPTS.md). Hal yang belum diputuskan ditandai **(sepakati bersama)**. Hasil kesepakatannya dicatat di [DECISIONS.md](DECISIONS.md).
+Sumber aturan: [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 5, 7, dan 10. Hal yang belum diputuskan ditandai **(sepakati bersama)**. Hasil kesepakatannya dicatat di [DECISIONS.md](DECISIONS.md).
 
 > Sebelum menulis kode Next.js, baca dokumentasi di `node_modules/next/dist/docs/` (lihat `AGENTS.md`). Proyek ini memakai Next.js 16, dan banyak cara lama sudah berubah.
 
@@ -25,13 +25,13 @@ Sumber aturan: [CLAUDE.md](../CLAUDE.md) Bagian 5 dan 7, serta [PROMPTS.md](../P
   - `httpOnly`: cookie tidak bisa dibaca JavaScript di browser, sehingga lebih aman dari pencurian lewat skrip (XSS).
   - `sameSite`: situs lain tidak bisa memakai cookie ini.
 - Halaman yang butuh login (Riwayat, Tes) mengarahkan pengguna ke halaman Masuk bila belum login.
-- Data yang disimpan **hanya email dan hash password**. Jangan menyimpan nama lengkap atau NIM (CLAUDE.md Bagian 7).
+- Data yang disimpan **hanya email dan hash password**. Jangan menyimpan nama lengkap atau NIM (SPESIFIKASI.md Bagian 7).
 - Pesan error login dibuat **umum**, yaitu "Email atau password salah", supaya tidak membocorkan email mana yang terdaftar.
 - Password minimal 8 karakter.
 
 ### 4.2 Halaman Edukasi
 
-Isinya (CLAUDE.md Bagian 5 butir 4):
+Isinya (SPESIFIKASI.md Bagian 5 butir 4):
 
 1. **Kenapa AI bisa mengarang sitasi.** AI menyusun teks yang *terdengar* benar berdasarkan pola, bukan mencari di database. Hasilnya bisa berupa penulis, judul, dan jurnal yang masuk akal tapi tidak pernah ada.
 2. **Tiga langkah verifikasi manual**, misalnya: cek DOI di doi.org, cari judulnya di Google Scholar atau situs jurnal, lalu cocokkan penulis dan tahunnya.
@@ -72,12 +72,12 @@ Usulan tabel **(sepakati bersama)**, karena `prisma/schema.prisma` dipakai kedua
 
 Tabel `Cache` untuk Crossref dibuat Anggota A di Fase 2. **Kabari satu sama lain sebelum mengubah file schema.**
 
-### 4.6 Keamanan (CLAUDE.md Bagian 7)
+### 4.6 Keamanan (SPESIFIKASI.md Bagian 7)
 
 - Pakai bcrypt dan cookie `httpOnly` + `sameSite`, seperti di atas.
 - **Fungsi validasi input**: maksimal **50 entri / 20.000 karakter** per pengecekan. Fungsinya dibuat di Fase 4 dan dipakai halaman Cek di Fase 3.
 - Rahasia hanya disimpan di `.env`.
-- **Jangan menambah fitur di luar lingkup** (CLAUDE.md Bagian 2 butir 6), misalnya lupa password, login Google, atau foto profil.
+- **Jangan menambah fitur di luar lingkup** (SPESIFIKASI.md Bagian 2 butir 6), misalnya lupa password, login Google, atau foto profil.
 
 ### 4.7 Urutan Pull Request yang disarankan
 
@@ -136,7 +136,7 @@ Terbuka saat satu baris di tabel diklik:
 
 ### 3.3 Koreksi hasil parsing lalu cek ulang
 
-CLAUDE.md Bagian 5 butir 3:
+SPESIFIKASI.md Bagian 5 butir 3:
 
 - Parser kadang salah membaca, misalnya judul terpotong. Di halaman Detail, tampilkan **form berisi hasil parsing** (penulis, tahun, judul, venue, DOI).
 - Pengguna **mengedit** field yang salah, lalu menekan **Cek ulang**. Sistem mencocokkan lagi memakai data yang sudah dikoreksi, tanpa mem-parsing ulang.

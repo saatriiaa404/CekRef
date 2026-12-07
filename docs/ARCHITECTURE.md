@@ -1,6 +1,6 @@
 # Arsitektur CekRef
 
-Dokumen ini menjelaskan bagaimana CekRef memeriksa daftar pustaka, dari teks yang ditempel pengguna sampai label di layar. Spesifikasi aslinya ada di [CLAUDE.md](../CLAUDE.md) Bagian 4, dan alasan setiap keputusan dicatat di [DECISIONS.md](DECISIONS.md).
+Dokumen ini menjelaskan bagaimana CekRef memeriksa daftar pustaka, dari teks yang ditempel pengguna sampai label di layar. Spesifikasi aslinya ada di [SPESIFIKASI.md](SPESIFIKASI.md) Bagian 4, dan alasan setiap keputusan dicatat di [DECISIONS.md](DECISIONS.md).
 
 ## 1. Gambaran besar
 

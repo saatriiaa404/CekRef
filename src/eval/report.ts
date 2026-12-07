@@ -119,7 +119,7 @@ function recommendation(input: ReportInput): string[] {
   }
   lines.push(
     "",
-    "Aturan pemilihan: F1 tertinggi; bila sama, dipilih yang FP-nya paling sedikit (referensi asli yang tidak terkonfirmasi, CLAUDE.md prinsip 1), lalu ambang yang paling dekat dengan config sekarang.",
+    "Aturan pemilihan: F1 tertinggi; bila sama, dipilih yang FP-nya paling sedikit (referensi asli yang tidak terkonfirmasi, docs/SPESIFIKASI.md prinsip 1), lalu ambang yang paling dekat dengan config sekarang.",
     "",
     "**Config tidak diubah oleh skrip ini.** Keputusan ada di tim; bila disetujui, ubah `src/config.ts` dan catat di `docs/DECISIONS.md`.",
     "",
