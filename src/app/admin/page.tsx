@@ -27,91 +27,63 @@ async function AdminContent() {
 
   const summary = summarizeTestScores(users, scores);
 
+  const stats: Array<[string, string, string]> = [
+    ["Peserta", String(summary.participantCount), "text-tinta"],
+    ["Rata-rata pre-test", formatAvg(summary.preAverage), "text-tinta"],
+    ["Rata-rata post-test", formatAvg(summary.postAverage), "text-tinta"],
+    ["Peningkatan", formatDiff(summary.improvement), "text-hijau"],
+  ];
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900">
-          Ringkasan Pre-test vs Post-test
-        </h1>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h1 className="judul">Ringkasan pre-test dan post-test</h1>
+        <p className="mt-2 max-w-[68ch] leading-relaxed">
           Rekap rata-rata skor seluruh peserta untuk mengevaluasi peningkatan literasi sitasi.
         </p>
       </div>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Peserta</p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-900">
-            {summary.participantCount}
-          </p>
-        </div>
+      <dl className="flex flex-wrap gap-x-12 gap-y-5">
+        {stats.map(([label, value, color]) => (
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="text-sm text-abu">{label}</dt>
+            <dd className={`text-4xl leading-none font-bold ${color}`}>{value}</dd>
+          </div>
+        ))}
+      </dl>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Rata-rata pre-test
-          </p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-900">
-            {formatAvg(summary.preAverage)}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Rata-rata post-test
-          </p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-900">
-            {formatAvg(summary.postAverage)}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Peningkatan
-          </p>
-          <p className="mt-2 text-2xl font-semibold text-emerald-700">
-            {formatDiff(summary.improvement)}
-          </p>
-        </div>
-      </section>
-
-      <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
-        <div className="border-b border-zinc-200 px-5 py-3">
-          <h2 className="text-sm font-semibold text-zinc-900">Rincian per Peserta</h2>
-        </div>
+      <section className="space-y-4">
+        <h2 className="subjudul">Rincian per peserta</h2>
 
         {summary.participants.length === 0 ? (
-          <p className="p-5 text-sm text-zinc-500">
-            Belum ada peserta yang mengumpulkan pre-test atau post-test.
-          </p>
+          <p className="text-abu">Belum ada peserta yang mengumpulkan pre-test atau post-test.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
-                <tr>
-                  <th className="px-5 py-3">Email</th>
-                  <th className="px-5 py-3">Pre-test</th>
-                  <th className="px-5 py-3">Post-test</th>
-                  <th className="px-5 py-3">Selisih</th>
+            <table className="w-full border-collapse text-left text-[0.9375rem]">
+              <thead>
+                <tr className="border-b-2 border-tinta">
+                  <th scope="col" className="py-2 pr-6 font-bold">Email</th>
+                  <th scope="col" className="py-2 pr-6 font-bold">Pre-test</th>
+                  <th scope="col" className="py-2 pr-6 font-bold">Post-test</th>
+                  <th scope="col" className="py-2 font-bold">Selisih</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody>
                 {summary.participants.map((p) => {
                   const diff =
                     p.preScore !== null && p.postScore !== null
                       ? p.postScore - p.preScore
                       : null;
                   return (
-                    <tr key={p.userId}>
-                      <td className="px-5 py-3 font-medium text-zinc-900">{p.email}</td>
-                      <td className="px-5 py-3 text-zinc-700">
+                    <tr key={p.userId} className="border-b border-dotted border-garis">
+                      <td className="py-2.5 pr-6 font-bold text-tinta">{p.email}</td>
+                      <td className="py-2.5 pr-6">
                         {p.preScore !== null ? `${p.preScore} / ${p.preTotal}` : "—"}
                       </td>
-                      <td className="px-5 py-3 text-zinc-700">
+                      <td className="py-2.5 pr-6">
                         {p.postScore !== null ? `${p.postScore} / ${p.postTotal}` : "—"}
                       </td>
-                      <td className="px-5 py-3 text-zinc-700">
-                        {diff === null ? "—" : diff > 0 ? `+${diff}` : diff}
-                      </td>
+                      <td className="py-2.5">{diff === null ? "—" : diff > 0 ? `+${diff}` : diff}</td>
                     </tr>
                   );
                 })}
@@ -126,8 +98,8 @@ async function AdminContent() {
 
 export default function AdminPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
-      <Suspense fallback={<p className="text-sm text-zinc-500">Memuat ringkasan admin...</p>}>
+    <main className="mx-auto max-w-5xl px-4 py-10">
+      <Suspense fallback={<p className="text-sm text-abu">Memuat ringkasan admin...</p>}>
         <AdminContent />
       </Suspense>
     </main>

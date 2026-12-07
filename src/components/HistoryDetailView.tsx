@@ -1,28 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { CorrectionPanel } from "./CorrectionPanel";
 import type { CorrectionForm } from "@/lib/correction";
 import {
   countLabels,
   FIELD_LABEL_TEXT,
   LABEL_TEXT,
+  type FieldComparison,
   type LookupKind,
   type MatchLabel,
   type StoredCheckResult,
 } from "@/lib/history";
 
-const BADGE_STYLE: Record<MatchLabel, string> = {
-  match: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  partial: "border-amber-300 bg-amber-50 text-amber-900",
-  not_found: "border-zinc-300 bg-zinc-100 text-zinc-700",
+const STAMP_CLASS: Record<MatchLabel, string> = {
+  match: "cap-cocok",
+  partial: "cap-sebagian",
+  not_found: "cap-tidak",
 };
 
-const DOT: Record<MatchLabel, string> = {
-  match: "🟢",
-  partial: "🟡",
-  not_found: "⚪",
+const COUNT_CLASS: Record<MatchLabel, string> = {
+  match: "text-hijau",
+  partial: "text-mustard-tua",
+  not_found: "text-abu",
 };
 
 const LOOKUP_TEXT: Record<LookupKind, string> = {
@@ -31,80 +32,144 @@ const LOOKUP_TEXT: Record<LookupKind, string> = {
   none: "tanpa kandidat database",
 };
 
+/** A compared field below this similarity is marked as different. */
+const LOW_SIMILARITY = 0.85;
+
 function referenceTitle(item: StoredCheckResult): string {
   return item.parsed.title ?? item.parsed.raw;
 }
 
-function referenceMeta(item: StoredCheckResult): string {
+/** In-text citation style: "Vaswani dkk. (2017)". */
+function referenceMeta(item: StoredCheckResult): string | null {
   const firstAuthor = item.parsed.authors[0]?.family;
-  const authorPart = firstAuthor
+  const author = firstAuthor
     ? item.parsed.authors.length > 1 || item.parsed.etAl
       ? `${firstAuthor} dkk.`
       : firstAuthor
     : null;
-  const yearPart = item.parsed.year ? String(item.parsed.year) : null;
-  return [authorPart, yearPart].filter(Boolean).join(" · ");
+  const year = item.parsed.year ? `(${item.parsed.year})` : null;
+  const meta = [author, year].filter(Boolean).join(" ");
+  return meta === "" ? null : meta;
+}
+
+const percentOf = (value: number) => `${Math.round(value * 100)}%`;
+
+function isLow(field: FieldComparison): boolean {
+  return field.similarity !== null && field.similarity < LOW_SIMILARITY;
+}
+
+function similarityText(field: FieldComparison): string {
+  return field.similarity === null ? "tidak dibandingkan" : percentOf(field.similarity);
+}
+
+/**
+ * Proofreader's mark on a value that differs from the database. Mustard, never maroon:
+ * reference data is not marked in red (docs/UI.md section 1).
+ */
+const DIFFERENT = "text-mustard-tua underline decoration-mustard decoration-wavy underline-offset-4";
+
+function Stamp({ label, score, order }: { label: MatchLabel; score: number; order: number }) {
+  return (
+    <span
+      className={`cap cap-tera ${STAMP_CLASS[label]}`}
+      style={{ animationDelay: `${Math.min(order, 12) * 70}ms` }}
+    >
+      <span className="block text-sm lg:text-base">{LABEL_TEXT[label]}</span>
+      <span className="block text-2xl lg:text-3xl">{percentOf(score)}</span>
+    </span>
+  );
+}
+
+function ComparisonTable({ fields }: { fields: FieldComparison[] }) {
+  return (
+    <>
+      {/* Wide screens (lg and up): one row per field. */}
+      <table className="hidden w-full border-collapse text-left text-[0.9375rem] lg:table">
+        <caption className="sr-only">Perbandingan data referensi dengan database Crossref</caption>
+        <thead>
+          <tr className="border-b-2 border-tinta">
+            <th scope="col" className="py-2 pr-4 font-bold">Data</th>
+            <th scope="col" className="py-2 pr-4 font-bold">Yang kamu tulis</th>
+            <th scope="col" className="py-2 pr-4 font-bold">Di database (Crossref)</th>
+            <th scope="col" className="py-2 font-bold">Kemiripan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fields.map((field) => {
+            const low = isLow(field);
+            return (
+              <tr key={field.field} className="border-b border-dotted border-garis align-top">
+                <th scope="row" className="py-2.5 pr-4 font-bold whitespace-nowrap text-tinta">
+                  {FIELD_LABEL_TEXT[field.field]}
+                </th>
+                <td className={`py-2.5 pr-4 ${low ? DIFFERENT : ""}`}>{field.input ?? "—"}</td>
+                <td className={`py-2.5 pr-4 ${low ? DIFFERENT : ""}`}>{field.database ?? "—"}</td>
+                <td className={`py-2.5 whitespace-nowrap ${low ? "font-bold text-mustard-tua" : ""}`}>
+                  {similarityText(field)}
+                  {low && <span className="sr-only"> (berbeda)</span>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {/* Narrow screens: each field stacked, so nothing needs horizontal scrolling. */}
+      <dl className="space-y-4 text-[0.9375rem] lg:hidden">
+        {fields.map((field) => {
+          const low = isLow(field);
+          return (
+            <div key={field.field} className="border-b border-dotted border-garis pb-3">
+              <dt className="flex justify-between gap-3 font-bold text-tinta">
+                <span>{FIELD_LABEL_TEXT[field.field]}</span>
+                <span className={low ? "text-mustard-tua" : "font-normal"}>
+                  {similarityText(field)}
+                  {low && <span className="sr-only"> (berbeda)</span>}
+                </span>
+              </dt>
+              <dd className="mt-1">
+                <span className="text-sm text-abu">Yang kamu tulis: </span>
+                <span className={low ? DIFFERENT : ""}>{field.input ?? "—"}</span>
+              </dd>
+              <dd className="mt-1">
+                <span className="text-sm text-abu">Di database: </span>
+                <span className={low ? DIFFERENT : ""}>{field.database ?? "—"}</span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </>
+  );
 }
 
 /** Re-check handler: resolves to an Indonesian error message, or null on success. */
 type RecheckHandler = (index: number, form: CorrectionForm) => Promise<string | null>;
 
 function DetailPanel({ item, index, onRecheck }: { item: StoredCheckResult; index: number; onRecheck?: RecheckHandler }) {
-  const percent = Math.round(item.score * 100);
-
   return (
-    <div className="space-y-4 rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm">
-      <p className="text-xs font-medium text-zinc-700">
-        {DOT[item.label]} {LABEL_TEXT[item.label]} · Skor {percent}% · {LOOKUP_TEXT[item.lookup]}
-        {item.fromCache ? " · dari cache" : ""}
+    <div id={`detail-${index}`} className="space-y-5 border-l-[3px] border-tinta py-1 pl-4 sm:pl-5">
+      <p className="text-sm text-abu">
+        Skor {percentOf(item.score)}, {LOOKUP_TEXT[item.lookup]}
+        {item.fromCache ? ", dari cache" : ""}.
       </p>
 
       {item.best === null ? (
-        <div className="rounded-lg border border-zinc-200 bg-white p-3.5 text-sm text-zinc-700">
+        <p>
           Tidak ada kandidat di Crossref.{" "}
-          <Link href="/edukasi" className="font-medium text-zinc-900 underline">
+          <Link href="/edukasi" className="tautan">
             Pelajari cara verifikasi manual di halaman Edukasi
           </Link>
           .
-        </div>
+        </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-zinc-100 text-xs text-zinc-600">
-              <tr>
-                <th className="px-3 py-2">Data</th>
-                <th className="px-3 py-2">Yang kamu tulis</th>
-                <th className="px-3 py-2">Di database (Crossref)</th>
-                <th className="px-3 py-2">Kemiripan</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-200">
-              {item.fields.map((field) => {
-                const isLow = field.similarity !== null && field.similarity < 0.85;
-                return (
-                  <tr key={field.field} className={isLow ? "bg-amber-50" : undefined}>
-                    <td className="px-3 py-2 font-medium text-zinc-800">
-                      {FIELD_LABEL_TEXT[field.field]}
-                    </td>
-                    <td className="px-3 py-2 text-zinc-700">{field.input ?? "—"}</td>
-                    <td className="px-3 py-2 text-zinc-700">{field.database ?? "—"}</td>
-                    <td className="px-3 py-2 text-zinc-700">
-                      {field.similarity === null
-                        ? "tidak dibandingkan"
-                        : `${Math.round(field.similarity * 100)}%${isLow ? " ⚠️" : ""}`}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ComparisonTable fields={item.fields} />
       )}
 
       {item.reasons.length > 0 && (
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Alasan</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-zinc-700 sm:text-sm">
+          <h3 className="font-bold text-tinta">Alasan</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-[0.9375rem] leading-relaxed">
             {item.reasons.map((reason, idx) => (
               <li key={idx}>{reason}</li>
             ))}
@@ -113,13 +178,13 @@ function DetailPanel({ item, index, onRecheck }: { item: StoredCheckResult; inde
       )}
 
       {item.best?.doi && (
-        <p className="text-xs text-zinc-700 sm:text-sm">
+        <p className="text-[0.9375rem]">
           Buka artikel di database:{" "}
           <a
             href={`https://doi.org/${item.best.doi}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-zinc-900 underline break-all"
+            className="tautan break-all"
           >
             https://doi.org/{item.best.doi}
           </a>
@@ -139,7 +204,7 @@ function DetailPanel({ item, index, onRecheck }: { item: StoredCheckResult; inde
 }
 
 /**
- * Result table with expandable field comparison panels.
+ * Numbered result list with expandable field comparisons.
  * Read-only on /riwayat/[id]; on the Cek page, onRecheck adds the correction form.
  */
 export function HistoryDetailView({
@@ -151,130 +216,73 @@ export function HistoryDetailView({
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const counts = countLabels(results);
+  const summary: Array<[MatchLabel, number]> = [
+    ["match", counts.match],
+    ["partial", counts.partial],
+    ["not_found", counts.notFound],
+  ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-800 shadow-xs">
-        <span>Hasil:</span>
-        <span>🟢 {counts.match} Cocok</span>
-        <span>🟡 {counts.partial} Cocok Sebagian</span>
-        <span>⚪ {counts.notFound} Tidak Ditemukan</span>
-      </div>
+    <div className="space-y-6">
+      <dl aria-label="Ringkasan hasil" className="flex flex-wrap gap-x-10 gap-y-4">
+        {summary.map(([label, count]) => (
+          <div key={label} className={`flex flex-col-reverse ${COUNT_CLASS[label]}`}>
+            <dt className="text-sm">{LABEL_TEXT[label]}</dt>
+            <dd className="text-4xl leading-none font-bold">{count}</dd>
+          </div>
+        ))}
+      </dl>
 
-      {/* Desktop table */}
-      <div className="hidden overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs md:block">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
-            <tr>
-              <th className="px-4 py-3">No</th>
-              <th className="px-4 py-3">Referensi</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Skor</th>
-              <th className="px-4 py-3">Alasan utama</th>
-              <th className="px-4 py-3 text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-200">
-            {results.map((item, idx) => {
-              const isOpen = openIndex === idx;
-              const meta = referenceMeta(item);
-              const extraReasons = item.reasons.length > 1 ? ` (+${item.reasons.length - 1} lainnya)` : "";
-              return (
-                <Fragment key={idx}>
-                  <tr>
-                    <td className="px-4 py-3 align-top text-zinc-500">{idx + 1}</td>
-                    <td className="max-w-xs px-4 py-3 align-top">
-                      <p className="font-medium text-zinc-900 line-clamp-2">
-                        {referenceTitle(item)}
-                      </p>
-                      {meta && <p className="mt-0.5 text-xs text-zinc-500">{meta}</p>}
-                    </td>
-                    <td className="px-4 py-3 align-top">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${BADGE_STYLE[item.label]}`}
-                      >
-                        {DOT[item.label]} {LABEL_TEXT[item.label]}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 align-top font-medium text-zinc-800">
-                      {Math.round(item.score * 100)}%
-                    </td>
-                    <td className="max-w-xs px-4 py-3 align-top text-xs text-zinc-600">
-                      {(item.reasons[0] ?? "—") + extraReasons}
-                    </td>
-                    <td className="px-4 py-3 text-right align-top">
-                      <button
-                        type="button"
-                        onClick={() => setOpenIndex(isOpen ? null : idx)}
-                        className="rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:bg-zinc-50"
-                      >
-                        {isOpen ? "Tutup" : "Detail"}
-                      </button>
-                    </td>
-                  </tr>
-                  {isOpen && (
-                    <tr>
-                      <td colSpan={6} className="bg-zinc-50/60 px-4 py-4">
-                        <DetailPanel item={item} index={idx} onRecheck={onRecheck} />
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile cards */}
-      <div className="space-y-3 md:hidden">
+      <ol className="border-t-2 border-tinta">
         {results.map((item, idx) => {
           const isOpen = openIndex === idx;
           const meta = referenceMeta(item);
+          const extraReasons = item.reasons.length > 1 ? ` (+${item.reasons.length - 1} lainnya)` : "";
           return (
-            <article
-              key={idx}
-              className="space-y-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${BADGE_STYLE[item.label]}`}
-                >
-                  {DOT[item.label]} {LABEL_TEXT[item.label]}
+            <li key={idx} className="border-b border-dotted border-garis py-5">
+              <div className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 gap-y-3 lg:grid-cols-[3.5rem_minmax(0,1fr)_12rem]">
+                <span aria-hidden="true" className="row-start-1 text-xl font-bold text-abu lg:text-2xl">
+                  [{idx + 1}]
                 </span>
-                <span className="text-xs font-semibold text-zinc-700">
-                  Skor {Math.round(item.score * 100)}%
-                </span>
+                <div className="col-start-2 row-start-2 min-w-0 lg:row-start-1">
+                  <p className="leading-snug font-bold text-tinta">
+                    <span className="sr-only">Referensi {idx + 1}: </span>
+                    {referenceTitle(item)}
+                  </p>
+                  {meta && <p className="mt-1 text-sm text-abu">{meta}</p>}
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed">
+                    {(item.reasons[0] ?? "—") + extraReasons}
+                  </p>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`detail-${idx}`}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="tautan mt-2 text-sm"
+                  >
+                    {isOpen ? "Tutup" : "Detail"}
+                  </button>
+                </div>
+                {/* After the text in reading order; placed above it on narrow screens. */}
+                <div className="col-start-2 row-start-1 justify-self-start lg:col-start-3 lg:justify-self-end">
+                  <Stamp label={item.label} score={item.score} order={idx} />
+                </div>
               </div>
-
-              <div>
-                <p className="text-sm font-medium text-zinc-900">
-                  {idx + 1}. {referenceTitle(item)}
-                </p>
-                {meta && <p className="mt-0.5 text-xs text-zinc-500">{meta}</p>}
-              </div>
-
-              <p className="text-xs text-zinc-600">{item.reasons[0] ?? "—"}</p>
-
-              <button
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50"
-              >
-                {isOpen ? "Tutup detail" : "Detail"}
-              </button>
-
-              {isOpen && <DetailPanel item={item} index={idx} onRecheck={onRecheck} />}
-            </article>
+              {isOpen && (
+                <div className="mt-5 sm:ml-[3.75rem] lg:ml-[4.5rem]">
+                  <DetailPanel item={item} index={idx} onRecheck={onRecheck} />
+                </div>
+              )}
+            </li>
           );
         })}
-      </div>
+      </ol>
 
-      <aside className="rounded-xl border border-zinc-200 bg-zinc-100 p-4 text-xs leading-relaxed text-zinc-700 sm:text-sm">
+      <aside className="catatan max-w-[75ch]">
         &ldquo;Tidak Ditemukan di Database&rdquo; bukan berarti referensi tersebut tidak sah atau
         buatan AI. Banyak jurnal (terutama jurnal Indonesia) belum terdaftar di Crossref. Pelajari
         cara cek manual di{" "}
-        <Link href="/edukasi" className="font-medium text-zinc-900 underline">
+        <Link href="/edukasi" className="tautan">
           halaman Edukasi
         </Link>
         .

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/session";
+import { NavLinks } from "./NavLinks";
+
+const BRAND = "text-2xl font-bold tracking-tight text-marun";
 
 /** Renders the shared top navigation bar and DEMO_MODE notice. */
 export async function Navbar() {
@@ -8,58 +11,31 @@ export async function Navbar() {
   const isDemoMode = (process.env.DEMO_MODE ?? "").trim().toLowerCase() === "true";
 
   return (
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-5">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-900">
-            CekRef
+    <header>
+      <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 py-4">
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <Link href="/" className={BRAND}>
+            cekref
           </Link>
-          <nav aria-label="Menu utama" className="flex flex-wrap items-center gap-4 text-sm font-medium text-zinc-600">
-            <Link href="/" className="hover:text-zinc-900">
-              Cek
-            </Link>
-            <Link href="/edukasi" className="hover:text-zinc-900">
-              Edukasi
-            </Link>
-            <Link href="/tes" className="hover:text-zinc-900">
-              Tes
-            </Link>
-            <Link href="/riwayat" className="hover:text-zinc-900">
-              Riwayat
-            </Link>
-            {user?.role === "admin" && (
-              <Link href="/admin" className="hover:text-zinc-900">
-                Admin
-              </Link>
-            )}
-          </nav>
+          <NavLinks showAdmin={user?.role === "admin"} />
         </div>
 
-        <div className="flex items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
           {user ? (
             <>
-              <span className="hidden text-zinc-500 sm:inline">{user.email}</span>
+              <span className="hidden text-abu sm:inline">{user.email}</span>
               <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 font-medium text-zinc-700 hover:bg-zinc-50"
-                >
+                <button type="submit" className="btn-garis text-sm">
                   Keluar
                 </button>
               </form>
             </>
           ) : (
             <>
-              <Link
-                href="/masuk"
-                className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 font-medium text-zinc-700 hover:bg-zinc-50"
-              >
+              <Link href="/masuk" className="btn-garis text-sm">
                 Masuk
               </Link>
-              <Link
-                href="/daftar"
-                className="rounded-md bg-zinc-900 px-3 py-1.5 font-medium text-white hover:bg-zinc-800"
-              >
+              <Link href="/daftar" className="btn-utama py-1.5 text-sm">
                 Daftar
               </Link>
             </>
@@ -68,9 +44,9 @@ export async function Navbar() {
       </div>
 
       {isDemoMode && (
-        <div className="border-t border-zinc-200 bg-zinc-100 px-4 py-2 text-center text-xs text-zinc-700">
+        <p className="border-y-[1.5px] border-dashed border-garis px-4 py-1.5 text-center text-sm text-abu">
           Mode demo: data dibaca dari cache, tanpa internet.
-        </div>
+        </p>
       )}
     </header>
   );
@@ -79,10 +55,10 @@ export async function Navbar() {
 /** Static fallback shown while the session cookie is read on the server. */
 export function NavbarFallback() {
   return (
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <span className="text-lg font-semibold tracking-tight text-zinc-900">CekRef</span>
-        <span className="text-sm text-zinc-400">Memuat menu...</span>
+    <header>
+      <div className="mx-auto flex max-w-5xl items-baseline justify-between px-4 py-4">
+        <span className={BRAND}>cekref</span>
+        <span className="text-sm text-abu">Memuat menu...</span>
       </div>
     </header>
   );

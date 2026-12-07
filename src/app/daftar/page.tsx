@@ -17,7 +17,7 @@ export default function DaftarPage() {
     <main className="mx-auto max-w-5xl px-4 py-12">
       <Suspense
         fallback={
-          <div className="mx-auto max-w-md rounded-xl border border-zinc-200 bg-white p-6 text-sm text-zinc-500">
+          <div className="lembar mx-auto max-w-md p-6 text-sm text-abu">
             Memuat halaman daftar...
           </div>
         }
