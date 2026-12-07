@@ -64,8 +64,8 @@ Field yang kosong di input → bobotnya dibagi ulang ke field lain.
 
 ### Aturan label (ambang di file config, bukan hard-code)
 - **Cocok**: skor ≥ 0.85
-- **Cocok Sebagian**: 0.60 ≤ skor < 0.85, ATAU DOI valid tetapi judul mirip < 0.60 (alasan: "DOI mengarah ke artikel lain")
-- **Tidak Ditemukan di Database**: skor < 0.60 atau tidak ada kandidat
+- **Cocok Sebagian**: 0.70 ≤ skor < 0.85 (awalnya 0.60, dinaikkan setelah evaluasi Fase 5), ATAU DOI valid tetapi judul mirip < 0.60 (alasan: "DOI mengarah ke artikel lain")
+- **Tidak Ditemukan di Database**: skor < 0.70 atau tidak ada kandidat
 
 Setiap hasil menyertakan `reasons[]` berbahasa Indonesia, mis. "Tahun berbeda (input 2021, database 2020)".
 

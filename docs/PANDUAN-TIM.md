@@ -49,7 +49,7 @@ teks daftar pustaka
  → classifier  : skor + aturan → label + alasan berbahasa Indonesia
 ```
 
-Bobot skor awal: judul 0.50, penulis 0.25, tahun 0.15, venue 0.10. Ambang awal: Cocok ≥ 0.85, Cocok Sebagian 0.60–0.85, dan di bawah itu Tidak Ditemukan. Angka ini disetel ulang saat evaluasi.
+Bobot skor awal: judul 0.50, penulis 0.25, tahun 0.15, venue 0.10. Ambang awal: Cocok ≥ 0.85, Cocok Sebagian 0.60–0.85, dan di bawah itu Tidak Ditemukan. Setelah evaluasi Fase 5, ambang Cocok Sebagian dinaikkan ke 0.70 (lihat `docs/DECISIONS.md`).
 
 ### Teknologi
 
