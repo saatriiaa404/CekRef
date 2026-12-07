@@ -50,3 +50,5 @@ next-env.d.ts
 # generated evaluation reports
 /reports/*
 !/reports/.gitkeep
+# evaluation reports from npm run eval are kept as evidence for the course report
+!/reports/eval-*.md
