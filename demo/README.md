@@ -11,7 +11,7 @@ Folder ini berisi semua yang dibutuhkan untuk demo tanpa internet:
 
 1. `npm install` lalu `npm run db:migrate` (sekali saja di laptop baru).
 2. `npm run demo:load`: memasukkan rekaman ke cache SQLite.
-3. Di `.env`, set `DEMO_MODE=true`. Navbar akan menampilkan tanda mode demo.
+3. Di `.env`, set `DEMO_MODE=true`. Tidak ada tanda di layar, jadi pastikan nilainya langsung di `.env` dan lewat uji Wi-Fi mati di langkah 6.
 4. `npm run build` lalu `npm start`, atau cukup `npm run dev`. Keduanya tidak butuh internet; font memakai font sistem.
 5. **Sebelum presentasi:** daftar satu akun demo dan selesaikan pre-test-nya, supaya halaman Cek langsung bisa dipakai. Halaman Cek terkunci sampai pre-test selesai.
 6. Uji sekali dengan Wi-Fi dimatikan: tempel `skenario.txt`, lalu pastikan tidak ada alasan "Mode demo: data referensi ini belum ada di cache".

@@ -5,10 +5,12 @@ import { NavLinks } from "./NavLinks";
 
 const BRAND = "text-2xl font-bold tracking-tight text-marun";
 
-/** Renders the shared top navigation bar and DEMO_MODE notice. */
+/**
+ * Renders the shared top navigation bar. DEMO_MODE has no on-screen notice (DECISIONS 2026-12-09);
+ * check `.env` before presenting.
+ */
 export async function Navbar() {
   const user = await getCurrentUser();
-  const isDemoMode = (process.env.DEMO_MODE ?? "").trim().toLowerCase() === "true";
 
   return (
     <header>
@@ -42,12 +44,6 @@ export async function Navbar() {
           )}
         </div>
       </div>
-
-      {isDemoMode && (
-        <p className="border-y-[1.5px] border-dashed border-garis px-4 py-1.5 text-center text-sm text-abu">
-          Mode demo: data dibaca dari cache, tanpa internet.
-        </p>
-      )}
     </header>
   );
 }
