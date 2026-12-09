@@ -246,3 +246,9 @@ Menyesuaikan SPESIFIKASI.md Bagian 6, yang sebelumnya menyebut referensi bermasa
 - **Aturan warna:** Marun hanya untuk identitas dan aksi (nama CekRef, tombol, tautan, focus ring). Label, tanda perbedaan data di Detail, dan pesan error tidak pernah memakai marun, sesuai prinsip "tidak menuduh" di `docs/UI.md` bagian 1. "Tidak Ditemukan di Database" tetap abu.
 - **Keterbacaan:** Ukuran dasar huruf dinaikkan sedikit (17px), karena Courier New tipis. Daftar hasil memakai satu susunan untuk semua ukuran layar. Di bawah 1024px, cap pindah ke atas judul dan tabel perbandingan ditumpuk per data. Kontras teks abu di atas pita minimal 4,7:1.
 - **Alasan:** Tim ingin tampilan yang tegas, cepat dibaca, dan terasa sebagai alat untuk artikel ilmiah, bukan hasil template. Teks tombol dan label resmi tidak berubah, sehingga panduan demo tetap berlaku (2 hijau, 2 kuning, 4 abu-abu).
+
+## 2026-12-09 — Tanda mode demo di bawah navbar dihapus
+
+- **Keputusan:** Pita "Mode demo: data dibaca dari cache, tanpa internet." di bawah navbar dihapus atas permintaan tim. Saat `DEMO_MODE=true`, tampilan CekRef sekarang sama dengan mode normal.
+- **Yang tidak berubah:** Perilaku `DEMO_MODE` tetap sama: hanya membaca cache dan tidak memanggil jaringan. Entri yang belum ada di cache tetap mendapat alasan "Mode demo: data referensi ini belum ada di cache.", karena alasan itu menjelaskan hasil per entri, bukan tanda di layar.
+- **Konsekuensi:** Tidak ada lagi cara melihat dari layar apakah mode demo aktif. Sebelum presentasi, periksa `DEMO_MODE=true` di `.env` dan lakukan uji dengan Wi-Fi mati (`demo/README.md`).

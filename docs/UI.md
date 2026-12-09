@@ -51,8 +51,6 @@ Halaman Cek mewajibkan login dan pre-test yang sudah selesai, supaya pre-test se
 ┌────────────────────────────────────────────────────────────┐
 │ CekRef      Cek   Edukasi   Tes   Riwayat        [Keluar]  │  ← menu atas
 ├────────────────────────────────────────────────────────────┤
-│ ⓘ Mode demo: data dibaca dari cache, tanpa internet.       │  ← hanya bila DEMO_MODE=true
-├────────────────────────────────────────────────────────────┤
 │                       (isi halaman)                        │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -249,7 +247,7 @@ Cukup angka. Grafik tidak wajib. Angka di atas hanya contoh tampilan.
 |---|---|
 | Sedang memeriksa | Progres "Memeriksa X dari Y referensi..." |
 | Crossref tidak bisa dihubungi | Muncul sebagai alasan di baris terkait. Halaman tidak crash |
-| Mode demo aktif | Banner abu-abu di atas halaman |
+| Mode demo aktif | Tidak ada tanda di layar; tampilan sama dengan mode normal (DECISIONS 2026-12-09) |
 | Input kosong | Tombol Periksa tidak aktif |
 | Input terlalu panjang | Pesan kuning di bawah textarea |
 | Belum login | Diarahkan ke halaman Masuk |
